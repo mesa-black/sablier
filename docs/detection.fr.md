@@ -105,6 +105,22 @@ Beaucoup de réseaux bloquent le port 25 sortant : lancez-la depuis un réseau q
 le laisse passer, sinon la sonde déclare les serveurs injoignables et ne conclut
 rien.
 
+La même cible lit aussi ce que le domaine exige de son courrier, ce qu'aucune
+poignée de main ne peut dire. Un serveur qui propose STARTTLS sait chiffrer ;
+qu'il le doive, c'est le domaine qui le décide, et le publie dans le DNS : une
+politique MTA-STS en mode `enforce`, ou des enregistrements DANE sous DNSSEC.
+Sans l'un ni l'autre, quelqu'un sur le trajet peut effacer la proposition et le
+courrier passe en clair, et le rapport dit *chiffrement du courrier non exigé*.
+DMARC est lu aussi, parce que DKIM signe chaque message mais que seul DMARC dit
+au destinataire quoi faire d'un message usurpé au nom du domaine : pas
+d'enregistrement, `p=none`, ou plusieurs enregistrements — ce qui, selon la
+RFC 7489, revient à n'en avoir aucun — et le rapport dit *domaine ouvert au
+courrier usurpé*. `p=quarantine`, une politique qui liste les mauvais serveurs,
+l'absence de TLS-RPT et des rapports DMARC envoyés à un domaine qui n'a pas
+accepté de les recevoir sont des remarques, pas des constats. Tout cela est
+public : des enregistrements DNS, et le fichier de politique à son adresse
+https. Cette partie n'a pas besoin du port 25.
+
 ## Ce qu'un framework déclare
 
 L'essentiel de cet outil lit du code. Les faits cryptographiques les plus utiles

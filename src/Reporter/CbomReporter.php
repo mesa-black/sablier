@@ -150,9 +150,13 @@ final class CbomReporter implements ReporterInterface
             $algorithmProperties['nistQuantumSecurityLevel'] = 0;
         }
 
-        $cryptoProperties = $finding->algorithm === 'tls-obsolete'
-            ? ['assetType' => 'protocol', 'protocolProperties' => ['type' => 'tls']]
-            : ['assetType' => 'algorithm', 'algorithmProperties' => $algorithmProperties];
+        // A protocol rather than an algorithm: TLS for the obsolete versions and
+        // for mail that may travel without it, "other" for DMARC.
+        $cryptoProperties = match ($finding->algorithm) {
+            'tls-obsolete', 'mail-tls-optional' => ['assetType' => 'protocol', 'protocolProperties' => ['type' => 'tls']],
+            'mail-spoofable' => ['assetType' => 'protocol', 'protocolProperties' => ['type' => 'other']],
+            default => ['assetType' => 'algorithm', 'algorithmProperties' => $algorithmProperties],
+        };
 
         $properties = [
             // The catalogue key, so our own CBOM reads back exactly: a name

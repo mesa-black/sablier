@@ -57,6 +57,7 @@ use Sablier\Detector\TerraformDetector;
 use Sablier\Finding;
 use Sablier\Interview;
 use Sablier\Lang;
+use Sablier\MailPolicy;
 use Sablier\MlDsa;
 use Sablier\OpenTimestamps;
 use Sablier\Ots\BlockHeader;
@@ -158,6 +159,30 @@ function sablier_link_below(string $page, string $file): string
     }
 
     return implode('/', array_map('rawurlencode', explode('/', $relative.basename($file))));
+}
+
+/**
+ * What an `mx://` target's domain requires of its mail, beside what each of its
+ * servers negotiates; null for any other target.
+ *
+ * @param list<string> $expanded what Probe::expand() made of it
+ *
+ * @return array{findings: list<Finding>, facts: array<string, string>, notes: list<string>}|null
+ */
+function sablier_mail_policy(string $declared, array $expanded): ?array
+{
+    $domain = Probe::mxDomain($declared);
+    if ($domain === null) {
+        return null;
+    }
+    $mx = [];
+    foreach ($expanded as $host) {
+        if (preg_match('#^smtp://(.+):25$#', $host, $m) === 1) {
+            $mx[] = $m[1];
+        }
+    }
+
+    return (new MailPolicy())->run($domain, $mx);
 }
 
 function sablier_probe_heading(string $declared, string $host): string
@@ -1819,9 +1844,17 @@ if ($command === 'probe') {
         exit(1);
     }
     // mx://example.org stands for every server receiving its mail.
-    foreach (Probe::expand($target) as $host) {
-        $result = (new Probe())->run($host);
-        printf("\n  %s\n\n", sablier_probe_heading($target, $host));
+    $expanded = Probe::expand($target);
+    $results = [];
+    foreach ($expanded as $host) {
+        $results[sablier_probe_heading($target, $host)] = (new Probe())->run($host);
+    }
+    $policy = sablier_mail_policy($target, $expanded);
+    if ($policy !== null) {
+        $results[Lang::t('probe.mail.of', (string) Probe::mxDomain($target))] = $policy;
+    }
+    foreach ($results as $heading => $result) {
+        printf("\n  %s\n\n", $heading);
         foreach ($result['facts'] as $key => $value) {
             // mb_str_pad: printf counts bytes, so accents would shift the column.
             printf("    %s %s\n", mb_str_pad((string) $key, 28), $value);
@@ -1936,10 +1969,18 @@ if ($command === 'scan') {
     $airgapSkippedProbe = Airgap::on() && $declaration->probe !== [];
     if (!$options['no-probe'] && !Airgap::on()) {
         foreach ($declaration->probe as $declared) {
-            foreach (Probe::expand($declared) as $host) {
+            $expanded = Probe::expand($declared);
+            foreach ($expanded as $host) {
                 $result = (new Probe())->run($host);
                 $probes[] = ['target' => sablier_probe_heading($declared, $host), 'facts' => $result['facts'], 'notes' => $result['notes']];
                 $probeFindings = [...$probeFindings, ...$result['findings']];
+            }
+            // The servers say whether they can encrypt; the domain, whether
+            // they must, and what becomes of mail forged in its name.
+            $policy = sablier_mail_policy($declared, $expanded);
+            if ($policy !== null) {
+                $probes[] = ['target' => Lang::t('probe.mail.of', (string) Probe::mxDomain($declared)), 'facts' => $policy['facts'], 'notes' => $policy['notes']];
+                $probeFindings = [...$probeFindings, ...$policy['findings']];
             }
         }
     }

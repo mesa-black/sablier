@@ -126,7 +126,7 @@ final class Probe
     }
 
     /** The domain of an `mx://` target, or null for any other target. */
-    private static function mxDomain(string $target): ?string
+    public static function mxDomain(string $target): ?string
     {
         if (preg_match('#^mx://([^/:]+)/?$#i', trim($target), $m) !== 1) {
             return null;

@@ -57,6 +57,14 @@ final class Catalogue
         // nothing to do with quantum computing.
         'tls-obsolete' => ['label' => 'TLS 1.0 / 1.1', 'purpose' => self::PURPOSE_CONFIDENTIALITY, 'quantum' => false, 'broken' => true],
 
+        // Two policies a domain publishes, not algorithms either: whether its
+        // mail must arrive encrypted (MTA-STS in enforce mode, or DANE), and
+        // whether a message forged in its name is refused (DMARC). Broken in
+        // the same sense as an obsolete TLS: open to somebody on the path, or
+        // to anybody with a mail server, today, quantum or not.
+        'mail-tls-optional' => ['label' => '@algo.mail-tls-optional.label', 'purpose' => self::PURPOSE_CONFIDENTIALITY, 'quantum' => false, 'broken' => true],
+        'mail-spoofable' => ['label' => '@algo.mail-spoofable.label', 'purpose' => self::PURPOSE_AUTHENTICITY, 'quantum' => false, 'broken' => true],
+
         // HMAC is not its digest. The collision attacks that break MD5 and SHA-1
         // do not carry over to the construction built on them, so CRAM-MD5 and
         // HMAC-SHA1 are legacy to migrate, not holes to close tonight. Calling
