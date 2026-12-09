@@ -19,9 +19,9 @@
 # Each digest points at the multi-architecture manifest, so `--platform` still
 # picks the right one. `make images` prints what the tags resolve to today, for
 # when updating them is a decision somebody makes on purpose.
-PHP_IMAGE ?= php:8.5-cli-alpine@sha256:d1fbbe78850d1eb9aa8f7da652ec5db61eb4c9377c8215cf5e23f3b528ed4f2b
-PHPSTAN_IMAGE ?= ghcr.io/phpstan/phpstan:2-php8.5@sha256:a0f51e0f80a0a4c204ec2c734dc2914a1e4bf836377d0e401da843b59c85f82f
-TRIVY_IMAGE ?= aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+PHP_IMAGE ?= php:8.5-cli-alpine@sha256:1b413e16d0cb7eeba41057586d782e662f99079f2f260e368b0d64169e966404
+PHPSTAN_IMAGE ?= ghcr.io/phpstan/phpstan:2-php8.5@sha256:4c7f6d365cb486abf5036a3fad0dcb5dc0f1c0551b839e86167a9425f3c9a4aa
+TRIVY_IMAGE ?= aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 .PHONY: help test scan judge demo probe phpstan cve advisories declare serve worksheet import examples release images
 
 help: ## Show this help

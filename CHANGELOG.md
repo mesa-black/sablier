@@ -4,6 +4,21 @@ A tool that demands dated decisions of its users owes them one of its own.
 Each entry says what changed and, where it matters, why — the reasoning is in
 the commit messages, and this page is the map.
 
+## v0.18.1 — 2026-12-09
+
+v0.18.0, released. Its tag was pushed, but the release stopped at the CVE
+gate, before the archive and its OpenTimestamps proof: the exceptions recorded
+in `.trivyignore.yaml` had expired on 4 December, as they are meant to, and
+new advisories had come in. The tag v0.18.0 stays where it is, with no
+release; this is the same code.
+
+- The images are pinned to their current digests: PHP 8.5 (rebuilt on 8
+  December, no known high or critical CVE), PHPStan, and Trivy 0.77.0.
+- The expired exceptions are gone with the git they concerned. Thirteen new
+  ones, dated to 23 December, cover the PHPStan image, whose base has not been
+  rebuilt, and an OpenSSL QUIC flaw in it and in Trivy; each says why it does
+  not reach the way we run them. The image users are asked to run needs none.
+
 ## v0.18.0 — 2026-12-09
 
 What a domain requires of its mail, beside what its servers negotiate.

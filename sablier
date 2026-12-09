@@ -31,7 +31,7 @@ root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 # The digest is the same string as PHP_IMAGE in the Makefile, and the test suite
 # refuses a commit where the two disagree. `make images` prints what the tag
 # resolves to today, for updating it on purpose.
-image=${SABLIER_PHP_IMAGE:-php:8.5-cli-alpine@sha256:d1fbbe78850d1eb9aa8f7da652ec5db61eb4c9377c8215cf5e23f3b528ed4f2b}
+image=${SABLIER_PHP_IMAGE:-php:8.5-cli-alpine@sha256:1b413e16d0cb7eeba41057586d782e662f99079f2f260e368b0d64169e966404}
 
 # PHP 8.5 is the version the tool is run with everywhere it is published from:
 # this image, the CI, the images that embed it. 8.4 is still supported and

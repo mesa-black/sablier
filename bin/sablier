@@ -1386,7 +1386,8 @@ if ($command === 'serve') {
     // reported as a bug, and rightly. A pipe instead of a terminal says nobody
     // is watching, so nothing is opened.
     $watched = !\function_exists('posix_isatty') || @posix_isatty(\STDOUT);
-    foreach ($local && $public === null && $watched ? ['open', 'xdg-open'] : [] as $opener) {
+    // --public implies --expose, so a local server never has a public URL.
+    foreach ($local && $watched ? ['open', 'xdg-open'] : [] as $opener) {
         if (trim((string) @shell_exec('command -v '.escapeshellarg($opener).' 2>/dev/null')) !== '') {
             @shell_exec(\sprintf('%s %s >/dev/null 2>&1 &', $opener, escapeshellarg($url)));
             break;
@@ -1798,7 +1799,7 @@ if ($command === 'advisories') {
     // and a name can be re-pointed, and `make cve` proves something about bytes.
     // Override it with SABLIER_TRIVY_IMAGE when your site mirrors its own.
     $scanner = getenv('SABLIER_TRIVY_IMAGE')
-        ?: 'aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb';
+        ?: 'aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36';
     $cache = (getenv('HOME') ?: sys_get_temp_dir()).'/.cache/trivy';
     @mkdir($cache, 0o755, true);
     printf("\n  %s\n", Lang::t('advisories.running', $scanner));
