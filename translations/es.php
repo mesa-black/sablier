@@ -58,6 +58,9 @@ return [
 
     'detail.cipher_from_variable' => 'El cifrado viene de una variable o de una constante.',
     'detail.rsa_keygen' => 'Generación de clave RSA.',
+    'detail.go_aes' => 'AES, en Go: el tamaño de la clave es la longitud de un slice de bytes que la línea no muestra, así que no se puede afirmar ni AES-128 ni AES-256.',
+    'detail.go_tls_floor' => 'Un mínimo de TLS por debajo de 1.2, fijado por su nombre en una configuración Go.',
+    'blind.go_tls' => 'En Go, crypto/tls y crypto/x509 eligen casi toda la criptografía de un servicio sin una llamada que leer: las suites y los grupos que acuerda un saludo, el algoritmo con que se firma un certificado. Aquí solo se recoge lo que el código fija por su nombre; la sonda dice lo que un servidor negocia realmente.',
     'detail.ec_keygen' => 'Generación de clave de curva elíptica.',
     'detail.openssl_sign' => 'Firma OpenSSL (clave por confirmar).',
     'detail.openssl_verify' => 'Verificación de firma OpenSSL.',

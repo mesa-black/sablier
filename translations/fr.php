@@ -64,6 +64,9 @@ return [
     // --- scanner details --------------------------------------------------
     'detail.cipher_from_variable' => "Le chiffre vient d'une variable ou d'une constante.",
     'detail.rsa_keygen' => 'Génération de clé RSA.',
+    'detail.go_aes' => 'AES, en Go : la taille de la clé est la longueur d\'une tranche d\'octets que la ligne ne montre pas, on ne peut donc affirmer ni AES-128 ni AES-256.',
+    'detail.go_tls_floor' => 'Un plancher TLS sous la 1.2, fixé par son nom dans une configuration Go.',
+    'blind.go_tls' => 'En Go, crypto/tls et crypto/x509 choisissent l\'essentiel de la cryptographie d\'un service sans appel à lire : les suites et les groupes sur lesquels une poignée de main s\'accorde, l\'algorithme qui signe un certificat. Seul ce que le code fixe par son nom est relevé ici ; la sonde dit ce qu\'un serveur négocie réellement.',
     'detail.ec_keygen' => 'Génération de clé sur courbe elliptique.',
     'detail.openssl_sign' => 'Signature OpenSSL (clé à confirmer).',
     'detail.openssl_verify' => 'Vérification de signature OpenSSL.',

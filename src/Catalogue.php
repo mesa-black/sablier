@@ -83,6 +83,8 @@ final class Catalogue
         'sha1' => ['label' => 'SHA-1', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => true],
         'sha256' => ['label' => 'SHA-256', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => false],
         'sha512' => ['label' => 'SHA-512', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => false],
+        // SHA-3 and its extendable-output SHAKE: one sponge, one entry.
+        'sha3' => ['label' => 'SHA-3 / SHAKE', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => false],
 
         'bcrypt' => ['label' => 'bcrypt', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => false],
         'argon2' => ['label' => 'Argon2', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => false],

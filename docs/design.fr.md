@@ -12,7 +12,7 @@ DetectorInterface   une façon de trouver de la cryptographie dans un type de fi
   PhpDetector · ShellDetector · KeyMaterialDetector · AssetDetector
   EnvDetector · ServerConfigDetector · SshConfigDetector · TerraformDetector
   FrameworkConfigDetector · FrameworkYamlDetector · LaravelDetector
-  SymfonyVaultDetector · DependencyDetector
+  SymfonyVaultDetector · DependencyDetector · GoDetector
 
 ReporterInterface   une façon de rendre une analyse
   HtmlReporter · AuditReporter · CbomReporter · JsonReporter

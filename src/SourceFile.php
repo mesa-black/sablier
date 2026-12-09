@@ -77,7 +77,8 @@ final class SourceFile
     public function isTestCode(): bool
     {
         return preg_match('#(^|/)(tests?|spec|fixtures?)/#i', $this->relativePath) === 1
-            || preg_match('#(Test|TestCase|Spec)\.php$#', $this->relativePath) === 1;
+            || preg_match('#(Test|TestCase|Spec)\.php$#', $this->relativePath) === 1
+            || str_ends_with($this->relativePath, '_test.go');
     }
 
     /**
@@ -94,7 +95,8 @@ final class SourceFile
         $before = substr($this->content(), 0, max(0, $offset));
         $lines = array_slice(explode("\n", $before), -60);
         for ($i = \count($lines) - 1; $i >= 0; --$i) {
-            if (preg_match('/function\s+(\w+)/', $lines[$i], $m) === 1) {
+            // PHP's `function name`, and Go's `func name` or `func (r *T) name`.
+            if (preg_match('/\b(?:function|func)\s+(?:\([^)]*\)\s*)?(\w+)/', $lines[$i], $m) === 1) {
                 return $m[1];
             }
         }

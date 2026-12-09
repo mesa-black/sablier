@@ -7,7 +7,7 @@ one that governs; the others are translations, and the drift is checked in CI.*
 
 ## Start here
 
-**What it does.** Sablier reads a project — its code, its dependencies, its
+**What it does.** Sablier reads a project — its code (PHP, shell, Go), its dependencies, its
 Dockerfiles, its Terraform, and, if you let it, the TLS a server actually
 negotiates — lists every piece of cryptography it finds, and gives each one an
 **expiry date**. Not "this is weak", but: *this algorithm protects data that has

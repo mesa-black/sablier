@@ -7,7 +7,7 @@ fe; esta es una traducción, y la desviación se detecta en integración continu
 
 ## Para empezar
 
-**Qué hace.** Sablier lee un proyecto — su código, sus dependencias, sus
+**Qué hace.** Sablier lee un proyecto — su código (PHP, shell, Go), sus dependencias, sus
 Dockerfiles, su Terraform y, si se lo permite, el TLS que un servidor negocia
 realmente — enumera toda la criptografía que encuentra, y da a cada una una
 **fecha de caducidad**. No «esto es débil», sino: *este algoritmo protege datos

@@ -184,6 +184,28 @@ défaut et n'est délibérément pas signalé : c'est un problème de l'authenti
 d'aujourd'hui, pas du moment où un chiffre cesse de tenir, et un outil qui se met
 à signaler toutes les odeurs de sécurité perd le droit d'être cru sur 2035.
 
+## Go, par le nom de ses paquets
+
+Go nomme sa cryptographie par paquet : `sha256.Sum256`, `ed25519.Verify`,
+`rsa.SignPSS`, `mlkem.GenerateKey768`. Le paquet est l'algorithme : un appel se
+reconnaît donc à son nom qualifié, sans lire ses arguments — sauf deux. Un HMAC
+est construit sur l'empreinte qu'on lui passe, `hmac.New(sha1.New, key)`, et il
+est relevé comme HMAC-SHA-1, pas aussi comme SHA-1. AES tient la taille de sa clé
+de la longueur d'une tranche d'octets que la ligne ne montre pas : `aes.NewCipher`
+est relevé avec sa taille à déclarer plutôt que devinée. Une empreinte dans un
+fichier `_test.go` calcule ce qu'un test attend, et compte comme du bruit.
+
+Ce qu'il ne voit pas, le rapport le dit : `crypto/tls` et `crypto/x509` choisissent
+l'essentiel de la cryptographie d'un service Go sans appel à lire — les suites et
+les groupes sur lesquels une poignée de main s'accorde, l'algorithme qui signe un
+certificat. Seul ce que le code fixe par son nom est relevé (un plancher
+`tls.VersionTLS10`, une préférence `tls.X25519MLKEM768`) ; la sonde dit ce que le
+serveur négocie.
+
+Le besoin a été mesuré, comme d'habitude : Stellar, écrit en Go, sortait de son
+propre inventaire avec sept mentions d'un type de clé, et aucune des vérifications
+SHA-256, SHAKE256, Ed25519 et ECDSA qui sont tout ce qu'il fait.
+
 ## Ce qui se cache dans les fichiers que personne ne lit
 
 Les images, polices et archives d'un dépôt sont copiées, relues par personne et

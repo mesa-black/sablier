@@ -58,6 +58,9 @@ return [
 
     'detail.cipher_from_variable' => 'The cipher comes from a variable or a constant.',
     'detail.rsa_keygen' => 'RSA key generation.',
+    'detail.go_aes' => 'AES, from Go: the key size is the length of a byte slice the line does not show, so neither AES-128 nor AES-256 can be claimed.',
+    'detail.go_tls_floor' => 'A TLS floor below 1.2, pinned by name in a Go configuration.',
+    'blind.go_tls' => 'In Go, crypto/tls and crypto/x509 choose most of a service\'s cryptography without a call to read: the suites and groups a handshake settles on, the algorithm a certificate is signed with. Only what the code pins by name is reported here; the probe says what a server actually negotiates.',
     'detail.ec_keygen' => 'Elliptic-curve key generation.',
     'detail.openssl_sign' => 'OpenSSL signature (key to confirm).',
     'detail.openssl_verify' => 'OpenSSL signature verification.',

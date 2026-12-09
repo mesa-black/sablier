@@ -1301,6 +1301,34 @@ fi
 printf '  ✓ %-24s %-10s %s\n' "terraform" "blind spot" "reworded, not removed"
 rm -rf "$tf"
 
+# --- Go ------------------------------------------------------------------------
+# Go names its cryptography by package, so the detector reads qualified calls.
+# Pinned: an HMAC is its own finding and not also its digest, a digest in a
+# _test.go file is noise, a call in a comment is nothing, AES without a known
+# key size is left to declare, and a TLS configuration's floor and hybrid group
+# are read by name.
+gd=$(mktemp -d)
+./bin/sablier scan tests/fixtures/go --json="$gd/g.json" --out="$gd/g.html" --airgap --quiet >/dev/null 2>&1 || true
+found=$(php -r '
+	$f = json_decode(file_get_contents($argv[1]), true);
+	$v = [];
+	foreach ($f as $x) { $v[] = $x["verdict"]."/".$x["algorithm"]; }
+	sort($v);
+	echo implode(" ", $v);
+' "$gd/g.json")
+want="clear/hmac-sha1 clear/ml-kem clear/sha256 clear/sha3 declare/undetermined noise/sha1 urgent/md5 urgent/tls-obsolete watch/ecdsa watch/ed25519 watch/rsa-sign"
+if [ "$found" != "$want" ]; then
+	echo "✗ go: expected [$want], got [$found]"
+	rm -rf "$gd"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "go" "calls" "digests, signatures, key exchange, TLS by name"
+if ! grep -q "crypto/tls" "$gd/g.html"; then
+	echo "✗ go: the report no longer says what crypto/tls decides out of sight"
+	rm -rf "$gd"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "go" "blind spot" "crypto/tls and crypto/x509, said"
+rm -rf "$gd"
+
 # --- telling an identifier from a security control ---------------------------
 # Every line of this fixture was taken from a public repository during the
 # false-positive measurement (docs/false-positives.md): 82 of the first 20

@@ -177,6 +177,27 @@ defect and is deliberately not reported: it is a problem of today's
 authentication, not of when a cipher stops holding, and a tool that starts
 reporting every security smell loses the right to be believed about 2035.
 
+## Go, by the name of its packages
+
+Go names its cryptography by package: `sha256.Sum256`, `ed25519.Verify`,
+`rsa.SignPSS`, `mlkem.GenerateKey768`. The package is the algorithm, so a call
+is recognised by its qualified name, without reading its arguments — except two.
+An HMAC is built on the digest passed to it, `hmac.New(sha1.New, key)`, and is
+reported as HMAC-SHA-1 rather than also as SHA-1. AES takes its key size from the
+length of a byte slice the line does not show, so `aes.NewCipher` is reported
+with its size left to declare rather than guessed. A digest in a `_test.go` file
+computes what a test expects and is reported as noise.
+
+What it does not see is said in the report: `crypto/tls` and `crypto/x509` choose
+most of a Go service's cryptography with no call to read — the suites and groups
+a handshake settles on, the algorithm a certificate is signed with. Only what the
+code pins by name is reported (a `tls.VersionTLS10` floor, a
+`tls.X25519MLKEM768` preference); the probe says what the server negotiates.
+
+The need was measured, as usual: Stellar, written in Go, came out of its own
+inventory with seven mentions of a key type and none of the SHA-256, SHAKE256,
+Ed25519 and ECDSA checks that are the whole of what it does.
+
 ## What hides in the files nobody reads
 
 A repository's images, fonts and archives are copied, reviewed by nobody and

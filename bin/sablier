@@ -45,6 +45,7 @@ use Sablier\Detector\AssetDetector;
 use Sablier\Detector\DependencyDetector;
 use Sablier\Detector\EnvDetector;
 use Sablier\Detector\FrameworkConfigDetector;
+use Sablier\Detector\GoDetector;
 use Sablier\Detector\FrameworkYamlDetector;
 use Sablier\Detector\LaravelDetector;
 use Sablier\Detector\KeyMaterialDetector;
@@ -126,14 +127,10 @@ function sablier_scanner(Declaration $declaration): Scanner
         new SymfonyVaultDetector(),
         new DependencyDetector(),
         new TerraformDetector(),
+        new GoDetector(),
     ], $declaration->exclude);
 }
 
-/**
- * The heading of one probed server. A server found through `mx://` says which
- * domain sent the probe there: mx01.mail.icloud.com alone would read as a host
- * somebody declared on purpose.
- */
 /**
  * The path from a page to a file beside it or below it, as an href.
  *
@@ -185,6 +182,11 @@ function sablier_mail_policy(string $declared, array $expanded): ?array
     return (new MailPolicy())->run($domain, $mx);
 }
 
+/**
+ * The heading of one probed server. A server found through `mx://` says which
+ * domain sent the probe there: mx01.mail.icloud.com alone would read as a host
+ * somebody declared on purpose.
+ */
 function sablier_probe_heading(string $declared, string $host): string
 {
     return $declared === $host ? $host : $host.' · '.Lang::t('probe.mx.of', substr($declared, \strlen('mx://')));

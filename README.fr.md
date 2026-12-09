@@ -7,7 +7,7 @@ celle-ci est une traduction, et l'écart se voit en intégration continue.*
 
 ## Pour commencer
 
-**Ce qu'il fait.** Sablier lit un projet — son code, ses dépendances, ses
+**Ce qu'il fait.** Sablier lit un projet — son code (PHP, shell, Go), ses dépendances, ses
 Dockerfiles, son Terraform, et, si vous le laissez faire, le TLS qu'un serveur
 négocie réellement — liste toute la cryptographie qu'il y trouve, et donne à
 chacune une **date de péremption**. Pas « ceci est faible », mais : *cet
