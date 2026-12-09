@@ -903,7 +903,10 @@ final class HtmlReporter implements ReporterInterface
         return <<<'CSS'
             :root{--ink:#16181d;--muted:#5d6470;--paper:#fbfaf8;--line:#e5e2dc;--bad:#a3281f;--warn:#9a5b10;--ok:#1d6b4f;--cool:#2a4c7d;--sand:#c8a44a}
             @media (prefers-color-scheme:dark){:root{--ink:#e8e6e1;--muted:#9aa0aa;--paper:#14161a;--line:#2b2f36;
-                --bad:#e0685c;--warn:#d69a4a;--ok:#5fbb92;--cool:#7aa2d8}}
+                --bad:#e0685c;--warn:#d69a4a;--ok:#5fbb92;--cool:#7aa2d8}
+                /* The browser's own link blue reads badly on the dark paper: the
+                   warm orange of the warnings instead. */
+                a{color:var(--warn)}}
             *{box-sizing:border-box}
             body{margin:0;padding:2.5rem 1.25rem 4rem;background:var(--paper);color:var(--ink);
                  font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
