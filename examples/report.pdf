@@ -66,7 +66,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 5850 >>
+<< /Length 5781 >>
 stream
 BT 0 g /F2 10.0 Tf 56.00 785.89 Td (RSA session tokens) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 768.09 Td (Signature : pas de récolte possible. À migrer avant 2030 pour la conformité, sans urgence de confidentialité.) Tj ET
@@ -111,32 +111,24 @@ BT 0 g /F1 9.5 Tf 70.00 315.84 Td (détecté ici, et ne prétend pas l'être.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 299.73 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 299.73 Td (Les fichiers YAML de configuration sont lus comme du texte, pas interprétés : un algorithme défini par un) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 286.62 Td (paramètre, par un fichier importé ou par une variable d'environnement n'est pas vu ici.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 270.51 Td (Un inventaire qui ne dit pas ce qu'il n'a pas vu n'est pas un inventaire.) Tj ET
-BT 0 g /F2 11.5 Tf 56.00 241.40 Td (Ce qu'il a cherché et n'a pas trouvé) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 221.53 Td (Chaque ligne est un résultat, pas un silence : un détecteur a ouvert ces fichiers et n'en a rien tiré. Le nombre est là) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 208.42 Td (pour que vous puissiez juger la portée de la phrase plutôt que la croire.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 190.31 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 190.31 Td (3 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
-BT 0 g /F2 11.5 Tf 56.00 163.20 Td (Ce qu'il y a à changer) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 143.33 Td (4 emplacement\(s\) à reprendre, dans 2 fichier\(s\). Les lignes ci-dessous comptent des endroits, pas des semaines.) Tj ET
-BT 0 g /F2 8.5 Tf 56.00 119.22 Td (Algorithme) Tj ET
-BT 0 g /F2 8.5 Tf 152.66 119.22 Td (Appels) Tj ET
-BT 0 g /F2 8.5 Tf 249.31 119.22 Td (Fichiers) Tj ET
-BT 0 g /F2 8.5 Tf 345.97 119.22 Td (Domaines) Tj ET
-BT 0 g /F2 8.5 Tf 442.62 119.22 Td (Ce que cela change) Tj ET
-0.85 G 0.4 w 56.00 104.49 m 539.28 104.49 l S
-BT 0 g /F1 8.5 Tf 56.00 98.49 Td (RSA · signature) Tj ET
-BT 0 g /F1 8.5 Tf 152.66 98.49 Td (2) Tj ET
-BT 0 g /F1 8.5 Tf 249.31 98.49 Td (2) Tj ET
-BT 0 g /F1 8.5 Tf 345.97 98.49 Td (2) Tj ET
-BT 0 g /F1 8.5 Tf 442.62 98.49 Td () Tj ET
-0.85 G 0.4 w 56.00 83.76 m 539.28 83.76 l S
-BT 0 g /F1 8.5 Tf 56.00 77.76 Td (RSA · chiffrement) Tj ET
-BT 0 g /F1 8.5 Tf 152.66 77.76 Td (1) Tj ET
-BT 0 g /F1 8.5 Tf 249.31 77.76 Td (1) Tj ET
-BT 0 g /F1 8.5 Tf 345.97 77.76 Td (1) Tj ET
-BT 0 g /F1 8.5 Tf 442.62 77.76 Td () Tj ET
-0.85 G 0.4 w 56.00 63.03 m 539.28 63.03 l S
+BT 0 g /F1 9.5 Tf 56.00 270.51 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 270.51 Td (En Go, crypto/tls et crypto/x509 choisissent l'essentiel de la cryptographie d'un service sans appel à lire : les) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 257.40 Td (suites et les groupes sur lesquels une poignée de main s'accorde, l'algorithme qui signe un certificat. Seul ce) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 244.29 Td (que le code fixe par son nom est relevé ici ; la sonde dit ce qu'un serveur négocie réellement.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 228.18 Td (Un inventaire qui ne dit pas ce qu'il n'a pas vu n'est pas un inventaire.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 199.07 Td (Ce qu'il a cherché et n'a pas trouvé) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 179.20 Td (Chaque ligne est un résultat, pas un silence : un détecteur a ouvert ces fichiers et n'en a rien tiré. Le nombre est là) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 166.09 Td (pour que vous puissiez juger la portée de la phrase plutôt que la croire.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 147.98 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 147.98 Td (3 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 120.87 Td (Ce qu'il y a à changer) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 101.00 Td (4 emplacement\(s\) à reprendre, dans 2 fichier\(s\). Les lignes ci-dessous comptent des endroits, pas des semaines.) Tj ET
+BT 0 g /F2 8.5 Tf 56.00 76.89 Td (Algorithme) Tj ET
+BT 0 g /F2 8.5 Tf 152.66 76.89 Td (Appels) Tj ET
+BT 0 g /F2 8.5 Tf 249.31 76.89 Td (Fichiers) Tj ET
+BT 0 g /F2 8.5 Tf 345.97 76.89 Td (Domaines) Tj ET
+BT 0 g /F2 8.5 Tf 442.62 76.89 Td (Ce que cela change) Tj ET
+0.85 G 0.4 w 56.00 62.16 m 539.28 62.16 l S
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Fixture · 2/3) Tj ET
 
 endstream
@@ -145,55 +137,67 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 9 0 R /F2 10 0 R /F3 11 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
-<< /Length 5391 >>
+<< /Length 5959 >>
 stream
-BT 0 g /F1 8.5 Tf 56.00 785.89 Td (SHA-1) Tj ET
-BT 0 g /F1 8.5 Tf 152.66 785.89 Td (1) Tj ET
-BT 0 g /F1 8.5 Tf 249.31 785.89 Td (1) Tj ET
-BT 0 g /F1 8.5 Tf 345.97 785.89 Td (1) Tj ET
+BT 0 g /F1 8.5 Tf 56.00 785.89 Td (RSA · signature) Tj ET
+BT 0 g /F1 8.5 Tf 152.66 785.89 Td (2) Tj ET
+BT 0 g /F1 8.5 Tf 249.31 785.89 Td (2) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 785.89 Td (2) Tj ET
 BT 0 g /F1 8.5 Tf 442.62 785.89 Td () Tj ET
 0.85 G 0.4 w 56.00 771.16 m 539.28 771.16 l S
-BT 0 g /F1 9.5 Tf 56.00 759.16 Td (La feuille de route européenne compte l'effort de migration parmi les trois facteurs du risque quantique. Cet outil le) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 746.05 Td (compte en emplacements parce que c'est ce qu'un dépôt sait dire ; il n'en fait pas une durée. Huit appels dans un) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 732.94 Td (fichier derrière une même fonction sont une après-midi ; huit répartis sur six services avec un protocole entre eux) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 719.83 Td (sont un trimestre, et rien dans les fichiers ne distingue les deux. Cette estimation vous appartient.) Tj ET
-BT 0 g /F2 11.5 Tf 56.00 690.72 Td (Ce qu'il faut faire, dans l'ordre) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 670.85 Td (Un inventaire qui ne conclut rien se range dans un dossier. Voici l'arbitrage — et l'ordre compte autant que la liste.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 652.74 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 652.74 Td (Décider du sort des données déjà émisesC'est la décision que personne ne prend, et elle vient avant la) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 639.63 Td (migration. Les domaines concernés \(backups\) sont protégés par un algorithme qui ne tiendra pas jusqu'au bout) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 626.52 Td (de leur durée de confidentialité : ce qui a déjà été chiffré et transmis est hors de portée d'un correctif. Trois) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 613.41 Td (issues, et il faut en choisir une explicitement — re-chiffrer le stock existant avec un algorithme qui tient, faire) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 600.30 Td (tourner les clés et réémettre ce qui peut l'être, ou acter par écrit qu'on accepte le risque sur les données) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 587.19 Td (antérieures à 2035. Migrer sans trancher cette question protège les données futures et laisse les anciennes) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 574.08 Td (exposées sans que personne ne l'ait décidé.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 557.97 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 557.97 Td (Remplacer ce qui est déjà casséUn usage repose sur un algorithme cassé classiquement. Aucun raisonnement) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 544.86 Td (quantique n'est nécessaire : l'échéance était il y a dix ans, le remplacement est connu et ne demande pas un) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 531.75 Td (projet. À traiter avant tout ce qui concerne la transition post-quantique, parce que c'est moins cher et déjà) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 518.64 Td (exploitable.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 502.53 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 502.53 Td (Remettre ce rapport au calendrierLa fenêtre se referme d'elle-même : la date de péremption ne bouge pas) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 489.42 Td (\(2035\), mais chaque année qui passe rapproche vos données de cette ligne. Un domaine conforme aujourd'hui) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 476.31 Td (avec une durée de neuf ans ne le sera plus l'an prochain. Rejouer l'analyse une fois par an suffit — et vérifier à) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 463.20 Td (cette occasion que l'échéance réglementaire n'a pas bougé.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 447.09 Td (Envoyer le résumé sur Threema) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 428.98 Td (Ouvre Threema sur un téléphone où l'application est installée. Sur un ordinateur, le schéma n'est en général pas) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 415.87 Td (enregistré et le navigateur refuse le lien : copiez le texte ci-dessous. Rien n'est transmis à un serveur tiers.) Tj ET
-BT 0 g /F2 11.5 Tf 56.00 386.76 Td (Faux positif ?) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 366.89 Td (Deux choses s'appellent « faux positif », et elles ne vont pas au même endroit.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 348.78 Td (1. L'outil a raison, mais ce constat est accepté ici. C'est une décision de projet : ajoutez ce bloc à votre déclaration,) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 335.67 Td (elle est versionnée, donc la relecture se fait en revue de code. La raison et la date d'expiration sont obligatoires.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 317.56 Td (En ligne de commande : sablier accept <empreinte> --reason="…" --until=2027-06-09) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 299.45 Td (2. L'outil a tort. C'est une règle à corriger, et sa place est dans le dépôt de Sablier : github.com/mesa-black/sablier) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 281.34 Td (L'empreinte imprimée à côté de chaque constat le désigne, et c'est elle qu'on cite dans les deux cas. Elle est) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 268.23 Td (calculée sur la preuve, pas sur le numéro de ligne : elle survit à un déplacement du code, et change le jour où la) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 255.12 Td (ligne change vraiment.) Tj ET
-BT 0 g /F2 11.5 Tf 56.00 226.01 Td (Empreinte et signature) Tj ET
-BT 0 g /F2 9.5 Tf 56.00 206.14 Td (empreinte des constats) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 206.14 Td (92cd7996cbe685ae50aae64e425865da36bd3c25b0ac6341ca1668dfd1e5431d) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 187.03 Td (L'empreinte porte sur les constats, pas sur ce fichier : deux rendus du même inventaire, dans deux langues,) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 173.92 Td (donnent la même valeur.) Tj ET
+BT 0 g /F1 8.5 Tf 56.00 765.16 Td (RSA · chiffrement) Tj ET
+BT 0 g /F1 8.5 Tf 152.66 765.16 Td (1) Tj ET
+BT 0 g /F1 8.5 Tf 249.31 765.16 Td (1) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 765.16 Td (1) Tj ET
+BT 0 g /F1 8.5 Tf 442.62 765.16 Td () Tj ET
+0.85 G 0.4 w 56.00 750.43 m 539.28 750.43 l S
+BT 0 g /F1 8.5 Tf 56.00 744.43 Td (SHA-1) Tj ET
+BT 0 g /F1 8.5 Tf 152.66 744.43 Td (1) Tj ET
+BT 0 g /F1 8.5 Tf 249.31 744.43 Td (1) Tj ET
+BT 0 g /F1 8.5 Tf 345.97 744.43 Td (1) Tj ET
+BT 0 g /F1 8.5 Tf 442.62 744.43 Td () Tj ET
+0.85 G 0.4 w 56.00 729.70 m 539.28 729.70 l S
+BT 0 g /F1 9.5 Tf 56.00 717.70 Td (La feuille de route européenne compte l'effort de migration parmi les trois facteurs du risque quantique. Cet outil le) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 704.59 Td (compte en emplacements parce que c'est ce qu'un dépôt sait dire ; il n'en fait pas une durée. Huit appels dans un) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 691.48 Td (fichier derrière une même fonction sont une après-midi ; huit répartis sur six services avec un protocole entre eux) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 678.37 Td (sont un trimestre, et rien dans les fichiers ne distingue les deux. Cette estimation vous appartient.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 649.26 Td (Ce qu'il faut faire, dans l'ordre) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 629.39 Td (Un inventaire qui ne conclut rien se range dans un dossier. Voici l'arbitrage — et l'ordre compte autant que la liste.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 611.28 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 611.28 Td (Décider du sort des données déjà émisesC'est la décision que personne ne prend, et elle vient avant la) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 598.17 Td (migration. Les domaines concernés \(backups\) sont protégés par un algorithme qui ne tiendra pas jusqu'au bout) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 585.06 Td (de leur durée de confidentialité : ce qui a déjà été chiffré et transmis est hors de portée d'un correctif. Trois) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 571.95 Td (issues, et il faut en choisir une explicitement — re-chiffrer le stock existant avec un algorithme qui tient, faire) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 558.84 Td (tourner les clés et réémettre ce qui peut l'être, ou acter par écrit qu'on accepte le risque sur les données) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 545.73 Td (antérieures à 2035. Migrer sans trancher cette question protège les données futures et laisse les anciennes) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 532.62 Td (exposées sans que personne ne l'ait décidé.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 516.51 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 516.51 Td (Remplacer ce qui est déjà casséUn usage repose sur un algorithme cassé classiquement. Aucun raisonnement) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 503.40 Td (quantique n'est nécessaire : l'échéance était il y a dix ans, le remplacement est connu et ne demande pas un) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 490.29 Td (projet. À traiter avant tout ce qui concerne la transition post-quantique, parce que c'est moins cher et déjà) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 477.18 Td (exploitable.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 461.07 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 461.07 Td (Remettre ce rapport au calendrierLa fenêtre se referme d'elle-même : la date de péremption ne bouge pas) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 447.96 Td (\(2035\), mais chaque année qui passe rapproche vos données de cette ligne. Un domaine conforme aujourd'hui) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 434.85 Td (avec une durée de neuf ans ne le sera plus l'an prochain. Rejouer l'analyse une fois par an suffit — et vérifier à) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 421.74 Td (cette occasion que l'échéance réglementaire n'a pas bougé.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 405.63 Td (Envoyer le résumé sur Threema) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 387.52 Td (Ouvre Threema sur un téléphone où l'application est installée. Sur un ordinateur, le schéma n'est en général pas) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 374.41 Td (enregistré et le navigateur refuse le lien : copiez le texte ci-dessous. Rien n'est transmis à un serveur tiers.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 345.30 Td (Faux positif ?) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 325.43 Td (Deux choses s'appellent « faux positif », et elles ne vont pas au même endroit.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 307.32 Td (1. L'outil a raison, mais ce constat est accepté ici. C'est une décision de projet : ajoutez ce bloc à votre déclaration,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 294.21 Td (elle est versionnée, donc la relecture se fait en revue de code. La raison et la date d'expiration sont obligatoires.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 276.10 Td (En ligne de commande : sablier accept <empreinte> --reason="…" --until=2027-06-09) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 257.99 Td (2. L'outil a tort. C'est une règle à corriger, et sa place est dans le dépôt de Sablier : github.com/mesa-black/sablier) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 239.88 Td (L'empreinte imprimée à côté de chaque constat le désigne, et c'est elle qu'on cite dans les deux cas. Elle est) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 226.77 Td (calculée sur la preuve, pas sur le numéro de ligne : elle survit à un déplacement du code, et change le jour où la) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 213.66 Td (ligne change vraiment.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 184.55 Td (Empreinte et signature) Tj ET
+BT 0 g /F2 9.5 Tf 56.00 164.68 Td (empreinte des constats) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 164.68 Td (92cd7996cbe685ae50aae64e425865da36bd3c25b0ac6341ca1668dfd1e5431d) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 145.57 Td (L'empreinte porte sur les constats, pas sur ce fichier : deux rendus du même inventaire, dans deux langues,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 132.46 Td (donnent la même valeur.) Tj ET
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — Fixture · 3/3) Tj ET
 
 endstream
@@ -208,7 +212,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 12 0 obj
-<< /Title (Sablier — Fixture) /Producer (Sablier 0.18.1) /CreationDate (D:20261209014928) >>
+<< /Title (Sablier — Fixture) /Producer (Sablier 0.19.0) /CreationDate (D:20261209030013) >>
 endobj
 xref
 0 13
@@ -219,14 +223,14 @@ xref
 0000000281 00000 n 
 0000004479 00000 n 
 0000004633 00000 n 
-0000010534 00000 n 
-0000010688 00000 n 
-0000016130 00000 n 
-0000016227 00000 n 
-0000016330 00000 n 
-0000016426 00000 n 
+0000010465 00000 n 
+0000010619 00000 n 
+0000016629 00000 n 
+0000016726 00000 n 
+0000016829 00000 n 
+0000016925 00000 n 
 trailer
 << /Size 13 /Root 1 0 R /Info 12 0 R >>
 startxref
-16535
+17034
 %%EOF

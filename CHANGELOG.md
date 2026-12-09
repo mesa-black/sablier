@@ -4,6 +4,31 @@ A tool that demands dated decisions of its users owes them one of its own.
 Each entry says what changed and, where it matters, why — the reasoning is in
 the commit messages, and this page is the map.
 
+## v0.19.0 — 2026-12-09
+
+Go, read; and what leaves your machine, written down.
+
+### A Go detector
+
+Go names its cryptography by package, so a call is recognised by its qualified
+name: digests (SHA-3 and SHAKE get a catalogue entry of their own), signatures,
+key exchange, ML-KEM and ML-DSA, ciphers, bcrypt, argon2, JWT methods, and what
+a TLS configuration pins by name — a floor below 1.2, a hybrid group. An HMAC is
+one finding, not also its digest; AES is left to declare, its key size being the
+length of a slice the line does not show; a digest in a `_test.go` file is noise.
+The report says what `crypto/tls` and `crypto/x509` decide without a call to
+read. Stellar's own inventory went from seven findings, none of them the checks
+it is made of, to sixty-eight.
+
+### What leaves your machine
+
+`docs/network.md`, in three languages, lists every command that reaches the
+network, what it sends and to whom, checked against the code; `SECURITY.md`
+says how to report a flaw. Writing it found the one call nobody had decided:
+`advisories` ran Trivy with its version check and Aqua's anonymous usage data
+left on. Both are off now. The docs that said `advisories` was the only command
+to go out, or that four files open sockets, say what is true.
+
 ## v0.18.1 — 2026-12-09
 
 v0.18.0, released. Its tag was pushed, but the release stopped at the CVE

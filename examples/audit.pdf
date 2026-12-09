@@ -15,7 +15,7 @@ BT 0 g /F2 15.0 Tf 56.00 769.89 Td (Rapport d'audit — Fixture) Tj ET
 0.85 G 0.4 w 56.00 745.19 m 539.28 745.19 l S
 BT 0 g /F1 9.5 Tf 56.00 739.19 Td (Rapport d'audit) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 710.08 Td (Fixture) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 690.21 Td (Exposition cryptographique et durées de confidentialité · 09/12/2026 01:49 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 690.21 Td (Exposition cryptographique et durées de confidentialité · 09/12/2026 03:00 UTC) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 661.10 Td (Sommaire) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 641.23 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 641.23 Td (Objet et périmètre) Tj ET
@@ -51,11 +51,11 @@ BT 0 g /F1 9.5 Tf 206.00 388.82 Td ([à compléter]) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 373.71 Td (Périmètre analysé) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 373.71 Td (tests/fixtures/sample) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 358.60 Td (Date de l'analyse) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 358.60 Td (09/12/2026 01:49 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 358.60 Td (09/12/2026 03:00 UTC) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 343.49 Td (Volume examiné) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 343.49 Td (3 fichiers lus) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 328.38 Td (Outil) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 328.38 Td (Sablier 0.18.1) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 328.38 Td (Sablier 0.19.0) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 313.27 Td (Commande exécutée) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 313.27 Td (./bin/sablier scan tests/fixtures/sample --out=examples/report.html) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 300.16 Td (--audit=examples/audit.html --pdf=examples/report.pdf) Tj ET
@@ -73,7 +73,7 @@ BT 0 g /F1 9.5 Tf 56.00 117.19 Td (L'inventaire est ensuite croisé avec la durée
 BT 0 g /F1 9.5 Tf 56.00 104.08 Td (confidentielle. Le raisonnement est celui de l'inégalité de Mosca \(2015\), simplifié :) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 85.97 Td (année de l'analyse + durée de confidentialité déclarée > péremption de l'algorithme  =>  la donnée déjà émise est) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 72.86 Td (exposée, et migrer ne la répare pas) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.18.1 · 1/6) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.19.0 · 1/6) Tj ET
 
 endstream
 endobj
@@ -81,7 +81,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 15 0 R /F2 16 0 R /F3 17 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 5957 >>
+<< /Length 6445 >>
 stream
 BT 0 g /F1 9.5 Tf 56.00 785.89 Td (L'analyse est reproductible : la même commande sur le même état du dépôt produit la même empreinte de) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 772.78 Td (constatations. L'outil ne prédit pas l'arrivée d'un calculateur quantique ; il utilise l'échéance réglementaire comme) Tj ET
@@ -119,30 +119,34 @@ BT 0 g /F1 9.5 Tf 56.00 419.49 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 419.49 Td (Les fichiers YAML de configuration sont lus comme du texte, pas interprétés : un algorithme défini par un) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 406.38 Td (paramètre, par un fichier importé ou par une variable d'environnement n'est pas vu ici.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 390.27 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 390.27 Td (Les constatations de confiance moyenne sont signalées comme telles : l'algorithme y provient d'une variable ou) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 377.16 Td (d'une configuration, et n'a pas pu être établi par la seule lecture.) Tj ET
-BT 0 g /F2 10.0 Tf 56.00 350.05 Td (Ce qu'il a cherché et n'a pas trouvé) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 332.25 Td (Chaque ligne est un résultat, pas un silence : un détecteur a ouvert ces fichiers et n'en a rien tiré. Le nombre est là) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 319.14 Td (pour que vous puissiez juger la portée de la phrase plutôt que la croire.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 301.03 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 301.03 Td (3 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
-BT 0 g /F2 11.5 Tf 56.00 273.92 Td (4. Références normatives) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 254.05 Td (La date de péremption retenue est une échéance réglementaire, pas une prédiction de rupture cryptographique.) Tj ET
-BT 0 g /F2 8.5 Tf 56.00 229.94 Td (FIPS 203 / 204 / 205 \(2024\)) Tj ET
-BT 0 g /F2 8.5 Tf 297.64 229.94 Td (ML-KEM, ML-DSA et SLH-DSA normalisés \(août 2024\).) Tj ET
-0.85 G 0.4 w 56.00 215.21 m 539.28 215.21 l S
-BT 0 g /F1 8.5 Tf 56.00 209.21 Td (NIST IR 8547 ipd \(2024\)) Tj ET
-BT 0 g /F1 8.5 Tf 297.64 209.21 Td (Brouillon public initial, novembre 2024. Table 2 : RSA et) Tj ET
-BT 0 g /F1 8.5 Tf 297.64 197.48 Td (ECDSA à 112 bits de sécurité sont dépréciés après 2030 ;) Tj ET
-BT 0 g /F1 8.5 Tf 297.64 185.75 Td (RSA, ECDSA et EdDSA sont interdits après 2035, quel que) Tj ET
-BT 0 g /F1 8.5 Tf 297.64 174.02 Td (soit le niveau.) Tj ET
-0.85 G 0.4 w 56.00 159.29 m 539.28 159.29 l S
-BT 0 g /F1 8.5 Tf 56.00 153.29 Td (CNSA 2.0 \(NSA\)) Tj ET
-BT 0 g /F1 8.5 Tf 297.64 153.29 Td (Échéances par usage : signature de logiciels et de) Tj ET
-BT 0 g /F1 8.5 Tf 297.64 141.56 Td (micrologiciels et équipements réseau en 2030, navigateurs,) Tj ET
-BT 0 g /F1 8.5 Tf 297.64 129.83 Td (services en nuage et systèmes d'exploitation en 2033.) Tj ET
-0.85 G 0.4 w 56.00 115.10 m 539.28 115.10 l S
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.18.1 · 2/6) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 390.27 Td (En Go, crypto/tls et crypto/x509 choisissent l'essentiel de la cryptographie d'un service sans appel à lire : les) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 377.16 Td (suites et les groupes sur lesquels une poignée de main s'accorde, l'algorithme qui signe un certificat. Seul ce) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 364.05 Td (que le code fixe par son nom est relevé ici ; la sonde dit ce qu'un serveur négocie réellement.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 347.94 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 347.94 Td (Les constatations de confiance moyenne sont signalées comme telles : l'algorithme y provient d'une variable ou) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 334.83 Td (d'une configuration, et n'a pas pu être établi par la seule lecture.) Tj ET
+BT 0 g /F2 10.0 Tf 56.00 307.72 Td (Ce qu'il a cherché et n'a pas trouvé) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 289.92 Td (Chaque ligne est un résultat, pas un silence : un détecteur a ouvert ces fichiers et n'en a rien tiré. Le nombre est là) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 276.81 Td (pour que vous puissiez juger la portée de la phrase plutôt que la croire.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 258.70 Td (-) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 258.70 Td (3 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
+BT 0 g /F2 11.5 Tf 56.00 231.59 Td (4. Références normatives) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 211.72 Td (La date de péremption retenue est une échéance réglementaire, pas une prédiction de rupture cryptographique.) Tj ET
+BT 0 g /F2 8.5 Tf 56.00 187.61 Td (FIPS 203 / 204 / 205 \(2024\)) Tj ET
+BT 0 g /F2 8.5 Tf 297.64 187.61 Td (ML-KEM, ML-DSA et SLH-DSA normalisés \(août 2024\).) Tj ET
+0.85 G 0.4 w 56.00 172.88 m 539.28 172.88 l S
+BT 0 g /F1 8.5 Tf 56.00 166.88 Td (NIST IR 8547 ipd \(2024\)) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 166.88 Td (Brouillon public initial, novembre 2024. Table 2 : RSA et) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 155.15 Td (ECDSA à 112 bits de sécurité sont dépréciés après 2030 ;) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 143.42 Td (RSA, ECDSA et EdDSA sont interdits après 2035, quel que) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 131.69 Td (soit le niveau.) Tj ET
+0.85 G 0.4 w 56.00 116.96 m 539.28 116.96 l S
+BT 0 g /F1 8.5 Tf 56.00 110.96 Td (CNSA 2.0 \(NSA\)) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 110.96 Td (Échéances par usage : signature de logiciels et de) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 99.23 Td (micrologiciels et équipements réseau en 2030, navigateurs,) Tj ET
+BT 0 g /F1 8.5 Tf 297.64 87.50 Td (services en nuage et systèmes d'exploitation en 2033.) Tj ET
+0.85 G 0.4 w 56.00 72.77 m 539.28 72.77 l S
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.19.0 · 2/6) Tj ET
 
 endstream
 endobj
@@ -224,7 +228,7 @@ BT 0 g /F1 8.5 Tf 345.97 100.11 Td (env:BACKUP_KEY >) Tj ET
 BT 0 g /F1 8.5 Tf 345.97 88.38 Td (dump.enc) Tj ET
 BT 0 g /F1 8.5 Tf 442.62 147.03 Td (haute) Tj ET
 0.85 G 0.4 w 56.00 73.65 m 539.28 73.65 l S
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.18.1 · 3/6) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.19.0 · 3/6) Tj ET
 
 endstream
 endobj
@@ -332,7 +336,7 @@ BT 0 g /F1 9.5 Tf 70.00 151.41 Td (backups — 10 ans — bascule franchie depuis 20
 BT 0 g /F1 9.5 Tf 56.00 135.30 Td (Une donnée chiffrée l'année Y reste sensible jusqu'à Y + sa durée. L'année de bascule est donc celle à partir de) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 122.19 Td (laquelle tout ce qui est chiffré survit à la péremption de 2035 : avant, le domaine tient ; à partir d'elle, ce qui est) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 109.08 Td (émis est déjà perdu le jour où l'algorithme tombe.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.18.1 · 4/6) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.19.0 · 4/6) Tj ET
 
 endstream
 endobj
@@ -385,7 +389,7 @@ BT 0 g /F1 9.5 Tf 70.00 134.96 Td (Remettre ce rapport au calendrierLa fenêtre s
 BT 0 g /F1 9.5 Tf 70.00 121.85 Td (\(2035\), mais chaque année qui passe rapproche vos données de cette ligne. Un domaine conforme aujourd'hui) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 108.74 Td (avec une durée de neuf ans ne le sera plus l'an prochain. Rejouer l'analyse une fois par an suffit — et vérifier à) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 95.63 Td (cette occasion que l'échéance réglementaire n'a pas bougé.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.18.1 · 5/6) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.19.0 · 5/6) Tj ET
 
 endstream
 endobj
@@ -433,7 +437,7 @@ BT 0 g /F1 9.5 Tf 56.00 386.51 Td (l'analyse avec l'option de signature.) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 357.40 Td (Déclaration de l'auditeur) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 339.60 Td (Aucune déclaration de l'auditeur n'a été fournie. Elle doit être rédigée, datée et signée avant que ce document soit) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 326.49 Td (produit devant un tiers.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.18.1 · 6/6) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · Fixture · Sablier 0.19.0 · 6/6) Tj ET
 
 endstream
 endobj
@@ -447,7 +451,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 18 0 obj
-<< /Title (Rapport d'audit — Fixture) /Producer (Sablier 0.18.1) /CreationDate (D:20261209014928) >>
+<< /Title (Rapport d'audit — Fixture) /Producer (Sablier 0.19.0) /CreationDate (D:20261209030013) >>
 endobj
 xref
 0 19
@@ -458,20 +462,20 @@ xref
 0000000302 00000 n 
 0000004905 00000 n 
 0000005060 00000 n 
-0000011068 00000 n 
-0000011223 00000 n 
-0000017377 00000 n 
-0000017533 00000 n 
-0000023952 00000 n 
-0000024109 00000 n 
-0000028681 00000 n 
-0000028838 00000 n 
-0000032563 00000 n 
-0000032661 00000 n 
-0000032764 00000 n 
-0000032860 00000 n 
+0000011556 00000 n 
+0000011711 00000 n 
+0000017865 00000 n 
+0000018021 00000 n 
+0000024440 00000 n 
+0000024597 00000 n 
+0000029169 00000 n 
+0000029326 00000 n 
+0000033051 00000 n 
+0000033149 00000 n 
+0000033252 00000 n 
+0000033348 00000 n 
 trailer
 << /Size 19 /Root 1 0 R /Info 18 0 R >>
 startxref
-32977
+33465
 %%EOF
