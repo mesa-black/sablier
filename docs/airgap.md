@@ -6,23 +6,29 @@ the second time by whoever did not believe the first.
 
 ## What this tool can send, in full
 
-Seven places in the source can open a socket or start a container. There is no
-eighth — the list was produced by reading every call that could, not by
-remembering, and redone when the last two were added (2026-11-17):
+Eight places in the source can open a socket, make a request or start a
+container. There is no ninth — the list was produced by reading every call that
+could, not by remembering, and redone when the mail policy and the anchoring were
+added (last on 2026-12-09). [network.md](network.md) gives each one in full:
+the exact requests, the hosts, and when they happen.
 
 | what | when | what leaves the machine |
 |---|---|---|
-| TLS probe | `probe`, and `scan` when the declaration names a host | a TLS handshake to the host **you declared**, nothing else |
+| TLS probe | `probe`, and `scan` when the declaration names a host | a DNS lookup, then TLS handshakes (one per protocol version) to the host **you declared**, nothing else |
 | SSH probe | the same, for an `ssh://` host | an SSH version exchange, no authentication attempt |
-| advisory collection | `advisories` | a container image pull, then a local filesystem scan |
-| timestamp | `scan --timestamp=<url>` | **a SHA-256 digest**, to the authority you named |
-| anchoring | `scan --anchor=…`, and `verify` or `anchor` completing a pending proof | **a SHA-256 hash of the digest and a random nonce**, to the OpenTimestamps calendars named (or the public ones); later, a request for that same hash |
+| mail policy | the same, for an `mx://` target | **DNS questions** about the domain (MX, the DMARC, MTA-STS and TLS-RPT TXT records, TLSA through the machine's resolver), and one HTTPS request for `https://mta-sts.<domain>/.well-known/mta-sts.txt` when the domain announces a policy |
+| advisory collection | `advisories` | a container image pull, then Trivy's own traffic: its database, and Maven Central for a Maven project |
+| timestamp | `scan` or `seal` with `--timestamp=<url>` | **a SHA-256 digest**, to the authority you named |
+| anchoring | `--anchor=…` on `scan` or `seal`, `anchor <file>`, and `verify` or `anchor` completing a pending proof | **a SHA-256 hash of the digest and a random nonce**, to the OpenTimestamps calendars named (or the public ones); later, a request for that same hash |
 | block headers | `verify` and `anchor`, for a proof that reached a block | **a block height**, to blockstream.info and mempool.space — or to your own node, when `SABLIER_BITCOIN_RPC` names one |
 | the interview server | `serve` | binds a local port; it listens, it does not call |
 
-Nothing else. No telemetry, no update check, no error reporting, no package
-manager: this project has no dependencies, which is why its `composer.json`
-requires nothing and why CI asserts `test ! -d vendor` on every run.
+Nothing else from this tool. No telemetry, no update check, no error reporting,
+no package manager: this project has no dependencies, which is why its
+`composer.json` requires no package and why CI asserts `test ! -d vendor` on every
+run. The Trivy container that `advisories` runs would check for its own updates and
+send Aqua anonymous usage data if left alone; Sablier tells it not to, and
+[network.md](network.md#advisories) says what it does fetch.
 
 The timestamp line deserves its own sentence. What is sent is the digest of the
 findings — thirty-two bytes — and never the document, the file names, or anything
@@ -50,11 +56,13 @@ reads.
   and carry the file back.
 ```
 
-Refused under the switch: `probe`, `advisories`, `--timestamp`, `--anchor`, and
-every container — a container is a pull. Allowed: everything that only reads the
-files in front of it, including an advisory file collected elsewhere and carried
-in. `verify` and `anchor` are not refused: under the switch they skip completing
-a pending proof and fetching block headers, and check what can be checked from
+Refused under the switch: `probe`, `advisories`, `--timestamp`, `--anchor`,
+`anchor` on a file that has no proof yet, and every container — a container is a
+pull. Skipped, and written into the blind spots: the hosts a declaration names
+for `scan` to probe. Allowed: everything that only reads the files in front of
+it, including an advisory file collected elsewhere and carried in. `verify` and
+`anchor` on a proof are not refused: under the switch they skip completing a
+pending proof and fetching block headers, and check what can be checked from
 the files — see below.
 
 Check it yourself, in four lines:

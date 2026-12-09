@@ -1187,7 +1187,7 @@ printf '  ✓ %-24s %-10s %s\n' "readme" "three langs" "same sections in en, fr 
 # same three languages. That moved the rot rather than removing it: the drift to
 # watch is now per document, and a section added to one translation and not the
 # others is invisible to the check above.
-for doc in advisories breach closed-network declaring design detection judging pipeline reports signing; do
+for doc in advisories breach closed-network declaring design detection judging network pipeline reports signing; do
 	for level in "^## " "^### "; do
 		en=$(grep -c "$level" "docs/$doc.md" || true)
 		fr=$(grep -c "$level" "docs/$doc.fr.md" || true)
@@ -1198,7 +1198,7 @@ for doc in advisories breach closed-network declaring design detection judging p
 		fi
 	done
 done
-printf '  ✓ %-24s %-10s %s\n' "docs" "ten pages" "same sections in en, fr and es"
+printf '  ✓ %-24s %-10s %s\n' "docs" "11 pages" "same sections in en, fr and es"
 
 # And every link the three READMEs make must resolve. A README that is now
 # mostly a map of other files fails in a new way: silently, by pointing at a

@@ -1804,8 +1804,10 @@ if ($command === 'advisories') {
     @mkdir($cache, 0o755, true);
     printf("\n  %s\n", Lang::t('advisories.running', $scanner));
 
+    // Trivy asks check.trivy.dev for a newer version and sends Aqua anonymous
+    // usage figures unless told not to. Neither is ours to send.
     $raw = (string) @shell_exec(\sprintf(
-        '%s run --rm --volume %s:/root/.cache --volume %s:/project:ro %s fs --scanners vuln --format json --quiet /project 2>/dev/null',
+        '%s run --rm --volume %s:/root/.cache --volume %s:/project:ro %s fs --scanners vuln --skip-version-check --disable-telemetry --format json --quiet /project 2>/dev/null',
         escapeshellarg($docker),
         escapeshellarg($cache),
         escapeshellarg($root),

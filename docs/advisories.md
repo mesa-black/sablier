@@ -12,11 +12,17 @@ sablier advisories .                       # collect, once, on purpose
 sablier scan . --advisories=.sablier/advisories.json
 ```
 
-The first command is the only one in this tool that reaches the network, and it
-reaches it for a database rather than with your inventory: the scanner runs in a
-pinned container, reads your lock files from a read-only mount, and writes a file
-you can read and version. A scan never does any of that — no package name of
-yours leaves the machine while one runs.
+The first command is the only one in this tool that sends anything about your
+project's dependencies. It is not the only one that reaches the network — the
+probe, the timestamp and the anchoring do too, each when asked, and
+[network.md](network.md) lists every case — but it is the one that goes out for a
+database: the scanner runs in a pinned container, reads your lock files from a
+read-only mount, and matches them against a vulnerability database it downloads.
+For a Maven project it also asks Maven Central for the POMs it needs to resolve
+the tree; Trivy's own version check and usage data are switched off. That page
+says what goes out, and how to avoid it. The result is a file you can read and version. A
+scan never does any of that — no package name of yours leaves the machine while
+one runs.
 
 A declared library with a published high or critical vulnerability stops being
 plain inventory and becomes **BROKEN TODAY**, in the same category as MD5 and

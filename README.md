@@ -110,7 +110,7 @@ weighs when no browser printed it. [`examples/worksheet.html`](examples/workshee
 is the offline interview as it is handed over, [`examples/cbom.json`](examples/cbom.json)
 the same inventory as CycloneDX, and [`examples/crossings.ics`](examples/crossings.ics)
 the crossing dates as a calendar. [`CHANGELOG.md`](CHANGELOG.md) says what each
-release changed.
+release changed, and [`SECURITY.md`](SECURITY.md) how to report a flaw, in private.
 
 The report is a self-contained HTML file: no remote font, no script, no request.
 A tool that reads where the keys are must not open a socket to render its own
@@ -131,6 +131,7 @@ The README stops here on purpose. Everything below is one page per subject, in t
 | [`docs/pipeline.md`](docs/pipeline.md) | In a pipeline |
 | [`docs/signing.md`](docs/signing.md) | Signing a report, and dating it |
 | [`docs/closed-network.md`](docs/closed-network.md) | On a closed network |
+| [`docs/network.md`](docs/network.md) | What leaves your machine, command by command |
 | [`docs/design.md`](docs/design.md) | How it is put together, and what it refuses |
 | [`docs/how-it-works.md`](docs/how-it-works.md) | How it works, in three diagrams |
 | [`docs/airgap.md`](docs/airgap.md) | The closed-network posture, in detail |

@@ -13,9 +13,15 @@ sablier advisories .                       # recoger, una vez, a propósito
 sablier scan . --advisories=.sablier/advisories.json
 ```
 
-El primer comando es el único de esta herramienta que alcanza la red, y la alcanza para
-una base de datos y no con su inventario: el escáner corre en un contenedor fijado, lee
-sus archivos de bloqueo desde un montaje de solo lectura, y escribe un archivo que usted
+El primer comando es el único de esta herramienta que envía algo sobre las
+dependencias de su proyecto. No es el único que alcanza la red —la sonda, el sellado
+de tiempo y el anclaje también lo hacen, cada uno cuando se le pide, y
+[network.es.md](network.es.md) recoge todos los casos—, pero es el que sale a por una
+base de datos: el escáner corre en un contenedor fijado, lee sus archivos de bloqueo
+desde un montaje de solo lectura, y los coteja con una base de vulnerabilidades que
+descarga. Para un proyecto Maven pide además a Maven Central los POM que necesita para
+resolver el árbol; los avisos de versión y los datos de uso de Trivy están
+desactivados. Esa página dice qué sale, y cómo evitarlo. El resultado es un archivo que usted
 puede leer y versionar. Un análisis nunca hace nada de eso: ningún nombre de paquete
 suyo sale de la máquina mientras se ejecuta.
 

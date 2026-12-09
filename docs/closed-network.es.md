@@ -22,11 +22,16 @@ página en cada página — lo único que la exportación por navegador no sabe 
 Chrome ignora el CSS que lo llevaría. Más sobrio que el HTML impreso, y existe, que es
 todo el argumento: un informe que no se puede imprimir no se puede firmar ni archivar.
 
-Nada en esta herramienta alcanza la red salvo que usted nombre un host. Los sockets
-existen en exactamente cuatro archivos —`Probe.php`, `SshProbe.php` y los dos
-transportes— todos ellos detrás de `sablier probe` y del paso de sonda de un análisis,
-que `--no-probe` elimina. `sablier advisories` es el único comando que sale, y sale a
-por una base de vulnerabilidades y no con su inventario.
+Nada en esta herramienta alcanza la red salvo que usted lo pida: un host que
+sondear, una autoridad que feche un informe, un calendario que lo ancle, una prueba
+que completar, o avisos que recoger. Los sockets existen en cinco archivos
+—`Probe.php`, `SshProbe.php`, `MailPolicy.php` y los dos transportes—, todos ellos
+detrás de `sablier probe` y del paso de sonda de un análisis, que `--no-probe`
+elimina; las peticiones HTTP salen de otros dos, `Timestamp.php` y `Ots/Http.php`,
+detrás de `--timestamp`, `--anchor`, `verify` y `anchor`. `sablier advisories` es el
+único comando que sale a por una base de vulnerabilidades, y el único que dice algo de
+sus dependencias. Cada caso, con lo que envía y a quién, está en
+[network.es.md](network.es.md).
 
 Esa afirmación está fijada por una prueba en lugar de afirmarse: la lista de archivos
 autorizados a abrir un socket se comprueba en cada ejecución, y la construcción falla el
@@ -38,4 +43,6 @@ un sistema es tan sensible como el sistema, así que en una red cerrada la pregu
 si una herramienta promete no enviar nada, sino si *puede*. No hay telemetría, ni
 comprobación de actualizaciones, ni dependencia que descargar: cuatro líneas de
 autocargador, PHP 8.4, y un repositorio que alguien puede leer en una tarde antes de
-llevarlo dentro.
+llevarlo dentro. Trivy, que lanza
+`advisories`, llamaría a su fabricante si se le dejara; Sablier se lo impide, como
+explica [network.es.md](network.es.md#advisories).

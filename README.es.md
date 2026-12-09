@@ -111,7 +111,7 @@ ningún navegador ha impreso. [`examples/worksheet.html`](examples/worksheet.htm
 entrevista sin conexión tal como se entrega, [`examples/cbom.json`](examples/cbom.json)
 el mismo inventario en CycloneDX, y [`examples/crossings.ics`](examples/crossings.ics)
 las fechas de cruce como calendario. [`CHANGELOG.md`](CHANGELOG.md) dice qué cambió cada
-versión.
+versión, y [`SECURITY.md`](SECURITY.md) cómo comunicar un fallo, en privado.
 
 El informe es un archivo HTML autónomo: ninguna fuente remota, ningún script,
 ninguna petición. Una herramienta que lee dónde están las claves no tiene por qué
@@ -132,6 +132,7 @@ El README se detiene aquí a propósito. Todo lo que sigue es una página por te
 | [`docs/pipeline.es.md`](docs/pipeline.es.md) | En una cadena de integración |
 | [`docs/signing.es.md`](docs/signing.es.md) | Firmar un informe, y fecharlo |
 | [`docs/closed-network.es.md`](docs/closed-network.es.md) | En una red cerrada |
+| [`docs/network.es.md`](docs/network.es.md) | Lo que sale de su máquina, comando por comando |
 | [`docs/design.es.md`](docs/design.es.md) | Cómo está montado, y qué se niega a hacer |
 | [`docs/how-it-works.md`](docs/how-it-works.md) | Cómo funciona, en tres esquemas |
 | [`docs/airgap.md`](docs/airgap.md) | La postura de red cerrada, en detalle |

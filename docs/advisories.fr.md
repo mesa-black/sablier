@@ -13,12 +13,18 @@ sablier advisories .                       # collecter, une fois, exprès
 sablier scan . --advisories=.sablier/advisories.json
 ```
 
-La première commande est la seule de cet outil qui atteigne le réseau, et elle
-l'atteint pour une base de données plutôt qu'avec votre inventaire : le scanner tourne
-dans un conteneur épinglé, lit vos fichiers de verrouillage depuis un montage en
-lecture seule, et écrit un fichier que vous pouvez lire et versionner. Une analyse ne
-fait jamais rien de tout cela — aucun nom de paquet à vous ne quitte la machine pendant
-qu'elle tourne.
+La première commande est la seule de cet outil qui envoie quoi que ce soit au sujet
+des dépendances de votre projet. Ce n'est pas la seule à atteindre le réseau — la
+sonde, l'horodatage et l'ancrage le font aussi, chacun quand on le demande, et
+[network.fr.md](network.fr.md) en donne tous les cas — mais c'est celle qui sort pour
+une base de données : le scanner tourne dans un conteneur épinglé, lit vos fichiers
+de verrouillage depuis un montage en lecture seule, et les compare à une base de
+vulnérabilités qu'il télécharge. Pour un projet Maven, il demande aussi à Maven
+Central les POM dont il a besoin pour résoudre l'arbre ; les avis de version et les
+données d'usage de Trivy sont coupés. Cette page dit ce qui sort, et comment
+l'éviter. Le résultat est un fichier que vous pouvez lire et versionner. Une
+analyse ne fait jamais rien de tout cela — aucun nom de paquet à vous ne quitte la
+machine pendant qu'elle tourne.
 
 Une bibliothèque déclarée portant une vulnérabilité publiée haute ou critique cesse
 d'être du simple inventaire et devient **CASSÉ AUJOURD'HUI**, dans la même catégorie

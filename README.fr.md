@@ -113,7 +113,7 @@ qu'aucun navigateur n'a imprimé. [`examples/worksheet.html`](examples/worksheet
 est l'entretien hors ligne tel qu'on le remet, [`examples/cbom.json`](examples/cbom.json)
 le même inventaire en CycloneDX, et [`examples/crossings.ics`](examples/crossings.ics)
 les dates de bascule en agenda. [`CHANGELOG.md`](CHANGELOG.md) dit ce que chaque
-version a changé.
+version a changé, et [`SECURITY.md`](SECURITY.md) comment signaler une faille, en privé.
 
 Le rapport est un fichier HTML autonome : aucune police distante, aucun script,
 aucune requête. Un outil qui lit où sont les clés n'a pas à ouvrir une socket pour
@@ -134,6 +134,7 @@ Le README s'arrête ici volontairement. Tout ce qui suit est une page par sujet,
 | [`docs/pipeline.fr.md`](docs/pipeline.fr.md) | Dans une chaîne d'intégration |
 | [`docs/signing.fr.md`](docs/signing.fr.md) | Signer un rapport, et le dater |
 | [`docs/closed-network.fr.md`](docs/closed-network.fr.md) | Sur un réseau fermé |
+| [`docs/network.fr.md`](docs/network.fr.md) | Ce qui sort de votre machine, commande par commande |
 | [`docs/design.fr.md`](docs/design.fr.md) | Comment c'est assemblé, et ce qu'il refuse |
 | [`docs/how-it-works.md`](docs/how-it-works.md) | Comment ça marche, en trois schémas |
 | [`docs/airgap.md`](docs/airgap.md) | La posture réseau fermé, en détail |

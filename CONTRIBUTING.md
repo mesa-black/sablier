@@ -19,10 +19,12 @@ more right by the same amount.
 spots. A detector that knows it only read a declaration, and not the running
 system, says so.
 
-**Nothing leaves the machine.** No account, no telemetry, no dependency. The
-report loads no external resource. The live probe performs a handshake, and the
-PDF export borrows a browser the machine already has — both are visible, both
-are optional, and both say plainly when they cannot run.
+**Nothing leaves the machine unless asked.** No account, no telemetry, no
+dependency. The report loads no external resource, and the PDF is typeset here
+without borrowing anything. The live probe, the timestamp, the anchoring and
+the advisory collection reach the network, each only when a command or an option
+asks for it, and each is listed in [docs/network.md](docs/network.md): a change
+that adds a destination adds a line there, in the three languages.
 
 ## Adding a detector
 

@@ -23,11 +23,16 @@ puisque Chrome ignore le CSS qui en porterait un. Plus sobre que le HTML imprim�
 existe, ce qui est tout l'argument : un rapport qu'on ne peut pas imprimer ne peut être
 ni signé ni classé.
 
-Rien dans cet outil n'atteint le réseau à moins que vous ne nommiez un hôte. Les
-sockets n'existent que dans quatre fichiers — `Probe.php`, `SshProbe.php` et les deux
-transports — tous derrière `sablier probe` et l'étape de sonde d'une analyse, que
-`--no-probe` supprime. `sablier advisories` est la seule commande qui sort, et elle sort
-pour une base de vulnérabilités plutôt qu'avec votre inventaire.
+Rien dans cet outil n'atteint le réseau à moins que vous ne le demandiez : un hôte à
+sonder, une autorité pour dater un rapport, un calendrier pour l'ancrer, une preuve à
+compléter, ou des bulletins à collecter. Les sockets n'existent que dans cinq fichiers
+— `Probe.php`, `SshProbe.php`, `MailPolicy.php` et les deux transports — tous derrière
+`sablier probe` et l'étape de sonde d'une analyse, que `--no-probe` supprime ; des
+requêtes HTTP partent de deux autres, `Timestamp.php` et `Ots/Http.php`, derrière
+`--timestamp`, `--anchor`, `verify` et `anchor`. `sablier advisories` est la seule
+commande qui sort chercher une base de vulnérabilités, et la seule qui dise quoi que
+ce soit de vos dépendances. Chaque cas, avec ce qu'il envoie et à qui, est dans
+[network.fr.md](network.fr.md).
 
 Cette affirmation est épinglée par un test plutôt qu'affirmée : la liste des fichiers
 autorisés à ouvrir une socket est vérifiée à chaque exécution, et la construction casse
@@ -40,4 +45,6 @@ la cryptographie d'un système est aussi sensible que le système lui-même : su
 réseau fermé, la question n'est donc pas de savoir si un outil promet de ne rien
 envoyer, mais s'il le *peut*. Il n'y a aucune télémétrie, aucune vérification de mise à
 jour, aucune dépendance à aller chercher : quatre lignes d'autochargeur, PHP 8.4, et un
-dépôt que quelqu'un peut lire en une après-midi avant de l'y porter.
+dépôt que quelqu'un peut lire en une après-midi avant de l'y porter. Trivy, que lance
+`advisories`, appellerait son éditeur si on le laissait faire ; Sablier le lui
+interdit, comme le dit [network.fr.md](network.fr.md#advisories).
