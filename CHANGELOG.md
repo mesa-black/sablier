@@ -4,6 +4,38 @@ A tool that demands dated decisions of its users owes them one of its own.
 Each entry says what changed and, where it matters, why — the reasoning is in
 the commit messages, and this page is the map.
 
+## v0.18.0 — 2026-12-09
+
+What a domain requires of its mail, beside what its servers negotiate.
+
+### The mail policy of an `mx://` target
+
+The probe read what each mail server negotiates, which says whether it can
+encrypt, not whether it must: STARTTLS is offered in the clear, and somebody on
+the path can erase the offer. An `mx://` target now also reads what the domain
+publishes — MTA-STS (the policy over a certificate that verifies, and whether it
+lists the real servers), DANE (TLSA records, counted only when the resolver
+validated them), TLS-RPT and DMARC — from DNS and one https file, without port
+25.
+
+Two new findings: *mail encryption not required*, without MTA-STS in enforce
+mode or DANE on every server; and *domain open to forged mail*, without one
+DMARC record that quarantines or rejects — several records, which RFC 7489 says
+amount to none, included. `p=quarantine`, a policy that leaves a server out,
+missing TLS-RPT and DMARC reports sent to a domain that has not agreed to
+receive them are notes. Both findings export to the CBOM as protocols. The
+first test case is the domain that publishes this tool, as it stood until 8
+December 2026.
+
+Sockets are now allowed in five files rather than four: dns_get_record() cannot
+ask for TLSA records, so the question is written by hand, to the machine's own
+resolver.
+
+### Links on the dark theme
+
+The HTML report's links took the browser's blue, which reads badly on the dark
+paper; they take the warnings' orange there now.
+
 ## v0.17.0 — 2026-11-24
 
 The same keys, the same picture, here and at Stellar.
