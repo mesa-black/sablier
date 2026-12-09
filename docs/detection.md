@@ -104,6 +104,20 @@ the one every sending server performs, and the traffic it protects is your mail.
 Many networks block outgoing port 25: run it from one that does not, or the probe
 reports the servers as unreachable and concludes nothing.
 
+The same target also reads what the domain requires of its mail, which no
+handshake can say. A server that offers STARTTLS can encrypt; whether it must
+is the domain's decision, published in DNS: an MTA-STS policy in `enforce`
+mode, or DANE records under DNSSEC. Without either, somebody on the path can
+erase the offer and the mail goes in the clear, and the report says *mail
+encryption not required*. DMARC is read too, because DKIM signs each message
+but only DMARC tells the receiver what to do with one forged in the domain's
+name: no record, `p=none`, or several records — which RFC 7489 says amount to
+none — and the report says *domain open to forged mail*. `p=quarantine`, a
+policy that lists the wrong servers, missing TLS-RPT, and DMARC reports sent
+to a domain that has not agreed to receive them are notes rather than
+findings. All of it is public: DNS records, and the policy file on its https
+address. This part needs no port 25.
+
 ## What a framework declares
 
 Most of this tool reads code. The most useful cryptographic facts about a web

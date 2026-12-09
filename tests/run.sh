@@ -1056,6 +1056,76 @@ else
 	exit 1
 fi
 
+# --- mail policy ---------------------------------------------------------------
+# What the domain requires of its mail, from DNS and one https file, both
+# replaced here. The first case is a real one: two DMARC records, which RFC 7489
+# says amount to none, and nothing requiring encryption — the state of the
+# domain that publishes this tool, until 8 December 2026.
+mail=$(php -r '
+	spl_autoload_register(static function (string $c): void {
+		$p = "src/".str_replace("\\", "/", substr($c, 8)).".php";
+		if (is_file($p)) { require $p; }
+	});
+	$policy = static function (array $txt, ?string $sts, array $tlsa): Sablier\MailPolicy {
+		return new Sablier\MailPolicy(1,
+			static fn (string $n): array => $txt[$n] ?? [],
+			static fn (string $u): ?string => $u === "https://mta-sts.example.org/.well-known/mta-sts.txt" ? $sts : null,
+			static fn (string $n): ?array => $tlsa[$n] ?? ["records" => 0, "secure" => true],
+		);
+	};
+	$mx = ["mx1.mail.example.net", "mx2.mail.example.net"];
+	$say = static function (array $r): string {
+		$algos = array_map(static fn (Sablier\Finding $f): string => $f->algorithm, $r["findings"]);
+		return (implode("+", $algos) ?: "none")."/".count($r["notes"]);
+	};
+	$testing = "version: STSv1\r\nmode: testing\r\nmx: mx1.mail.example.net\r\nmx: mx2.mail.example.net\r\nmax_age: 86400\r\n";
+	$enforce = "version: STSv1\nmode: enforce\nmx: *.mail.example.net\nmax_age: 604800\n";
+	$out = [
+		// Two DMARC records, no MTA-STS, no DANE.
+		$say($policy(["_dmarc.example.org" => ["v=DMARC1; p=none; rua=mailto:a@example.org", "v=DMARC1; p=none; rua=mailto:b@example.com"]], null, [])->run("example.org", $mx)),
+		// One record in quarantine, reports to another domain that accepts them, MTA-STS testing, TLS-RPT.
+		$say($policy([
+			"_dmarc.example.org" => ["v=DMARC1; p=quarantine; rua=mailto:a@example.org,mailto:b@example.com"],
+			"example.org._report._dmarc.example.com" => ["v=DMARC1"],
+			"_mta-sts.example.org" => ["v=STSv1; id=20261208"],
+			"_smtp._tls.example.org" => ["v=TLSRPTv1; rua=mailto:a@example.org"],
+		], $testing, [])->run("example.org", $mx)),
+		// The same, without the other domain accepting the reports: one note more.
+		$say($policy([
+			"_dmarc.example.org" => ["v=DMARC1; p=quarantine; rua=mailto:a@example.org,mailto:b@example.com"],
+			"_mta-sts.example.org" => ["v=STSv1; id=20261208"],
+			"_smtp._tls.example.org" => ["v=TLSRPTv1; rua=mailto:a@example.org"],
+		], $testing, [])->run("example.org", $mx)),
+		// Enforce through a wildcard that covers one label only, reject, a third MX left out.
+		$say($policy([
+			"_dmarc.example.org" => ["v=DMARC1; p=reject"],
+			"_mta-sts.example.org" => ["v=STSv1; id=1"],
+			"_smtp._tls.example.org" => ["v=TLSRPTv1; rua=mailto:a@example.org"],
+		], $enforce, [])->run("example.org", [...$mx, "a.b.mail.example.net"])),
+		// DANE on every MX under DNSSEC, no MTA-STS: required all the same.
+		$say($policy(["_dmarc.example.org" => ["v=DMARC1; p=reject"]], null, [
+			"_25._tcp.mx1.mail.example.net" => ["records" => 1, "secure" => true],
+			"_25._tcp.mx2.mail.example.net" => ["records" => 2, "secure" => true],
+		])->run("example.org", $mx)),
+		// DANE records the resolver did not validate: ignored, and said.
+		$say($policy(["_dmarc.example.org" => ["v=DMARC1; p=reject"]], null, [
+			"_25._tcp.mx1.mail.example.net" => ["records" => 1, "secure" => false],
+		])->run("example.org", $mx)),
+		// Announced, but the policy cannot be fetched: as if there were none.
+		$say($policy(["_dmarc.example.org" => ["v=DMARC1; p=reject"], "_mta-sts.example.org" => ["v=STSv1; id=1"]], null, [])->run("example.org", $mx)),
+		// No mail server: DMARC alone, since a domain that receives nothing can still be forged.
+		$say($policy([], null, [])->run("example.org", [])),
+	];
+	echo implode("|", $out);
+')
+expected='mail-spoofable+mail-tls-optional/0|mail-tls-optional/1|mail-tls-optional/2|none/1|none/0|mail-tls-optional/1|mail-tls-optional/1|mail-spoofable/0'
+if [ "$mail" = "$expected" ]; then
+	printf '  ✓ %-24s %-10s %s\n' "mail" "policy" "DMARC, MTA-STS, TLS-RPT, DANE"
+else
+	echo "✗ mail: expected \"$expected\", got \"$mail\""
+	exit 1
+fi
+
 # --- a session handed over through a tunnel ----------------------------------
 # A bind address is a bad judge of exposure: behind an SSH tunnel and a reverse
 # proxy the server stays on the loopback and the link is still public. --expose
@@ -1633,10 +1703,10 @@ rm -rf "$sheet"
 # --- the network surface, pinned --------------------------------------------
 # An inventory of where the cryptography lives is as sensitive as the system it
 # describes, so the claim that matters on a classified network is not "we do not
-# send your data anywhere" but "nothing here can". Sockets are allowed in four
+# send your data anywhere" but "nothing here can". Sockets are allowed in five
 # files, all of them behind the probe; this fails the build the day a detector
 # grows one.
-allowed="src/Probe.php src/SshProbe.php src/Transport/ImplicitTlsTransport.php src/Transport/StartTlsTransport.php"
+allowed="src/MailPolicy.php src/Probe.php src/SshProbe.php src/Transport/ImplicitTlsTransport.php src/Transport/StartTlsTransport.php"
 found=$(grep -rlE "stream_socket_client|fsockopen|socket_create|curl_init|file_get_contents\(['\"]https?|fopen\(['\"]https?" src/ bin/sablier | sort | tr '\n' ' ')
 expected=$(echo $allowed | tr ' ' '\n' | sort | tr '\n' ' ')
 if [ "$found" != "$expected" ]; then
@@ -1645,7 +1715,7 @@ if [ "$found" != "$expected" ]; then
 	echo "  found   : $found"
 	exit 1
 fi
-printf '  ✓ %-24s %-10s %s\n' "airgap" "sockets" "four files, all behind the probe"
+printf '  ✓ %-24s %-10s %s\n' "airgap" "sockets" "five files, all behind the probe"
 
 # And the proof by execution, where the kernel can give us one: the same scan,
 # run with no network at all, must produce the same report.

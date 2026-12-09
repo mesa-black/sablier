@@ -104,6 +104,21 @@ que envía un mensaje, y el tráfico que protege es su correo. Muchas redes
 bloquean el puerto 25 saliente: lánzela desde una que lo deje pasar, o la sonda
 declarará los servidores inalcanzables y no concluirá nada.
 
+El mismo objetivo lee también lo que el dominio exige de su correo, algo que
+ningún saludo puede decir. Un servidor que ofrece STARTTLS sabe cifrar; que
+deba hacerlo lo decide el dominio, y lo publica en el DNS: una política MTA-STS
+en modo `enforce`, o registros DANE bajo DNSSEC. Sin ninguno de los dos,
+alguien en el trayecto puede borrar la oferta y el correo pasa en claro, y el
+informe dice *cifrado del correo no exigido*. También se lee DMARC, porque DKIM
+firma cada mensaje pero solo DMARC dice al destinatario qué hacer con uno
+suplantado en nombre del dominio: ningún registro, `p=none`, o varios
+registros — lo que, según la RFC 7489, equivale a no tener ninguno — y el
+informe dice *dominio abierto al correo suplantado*. `p=quarantine`, una
+política que lista los servidores equivocados, la ausencia de TLS-RPT y los
+informes DMARC enviados a un dominio que no aceptó recibirlos son
+observaciones, no hallazgos. Todo es público: registros DNS, y el archivo de
+la política en su dirección https. Esta parte no necesita el puerto 25.
+
 ## Lo que declara un framework
 
 La mayor parte de esta herramienta lee código. Los hechos criptográficos más
