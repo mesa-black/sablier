@@ -158,5 +158,53 @@
         "because": "Résiste aux algorithmes quantiques connus.",
         "references": [],
         "accepted_until": ""
+    },
+    {
+        "fingerprint": "c18a298a",
+        "algorithm": "ed25519",
+        "purpose": "authenticity",
+        "file": "src/CryptoDeclaration.php",
+        "line": 235,
+        "domain": "",
+        "declared": false,
+        "lifetime_years": 3,
+        "verdict": "watch",
+        "confidence": "high",
+        "inventory": false,
+        "because": "Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.",
+        "references": [],
+        "accepted_until": ""
+    },
+    {
+        "fingerprint": "5fc78f13",
+        "algorithm": "ed25519",
+        "purpose": "authenticity",
+        "file": "src/CryptoDeclaration.php",
+        "line": 251,
+        "domain": "",
+        "declared": false,
+        "lifetime_years": 3,
+        "verdict": "watch",
+        "confidence": "high",
+        "inventory": true,
+        "because": "Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.",
+        "references": [],
+        "accepted_until": ""
+    },
+    {
+        "fingerprint": "756710ac",
+        "algorithm": "ed25519",
+        "purpose": "authenticity",
+        "file": "src/CryptoDeclaration.php",
+        "line": 309,
+        "domain": "",
+        "declared": false,
+        "lifetime_years": 3,
+        "verdict": "watch",
+        "confidence": "high",
+        "inventory": false,
+        "because": "Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.",
+        "references": [],
+        "accepted_until": ""
     }
 ]
