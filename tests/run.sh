@@ -3714,6 +3714,86 @@ fi
 printf '  ✓ %-24s %-10s %s\n' "declaration" "regime" "an unknown one is refused"
 rm -rf "$own"
 
+# --- the site's declaration, draft-nadaud-crypto-declaration-00 (0.21) ---------
+# The canonical form first: RFC 8785's own ordering example, where sorting by
+# UTF-8 bytes and by UTF-16 code units disagree (an emoji against U+FB33), and
+# its escapes. Then a declaration published, checked, and attacked.
+php -r '
+	spl_autoload_register(static function (string $c): void { if (str_starts_with($c, "Sablier\\")) { $p = "src/".str_replace("\\", "/", substr($c, 8)).".php"; if (is_file($p)) { require $p; } } });
+	$in = json_decode("{\"\\u20ac\":1,\"\\r\":2,\"\\ufb33\":3,\"1\":4,\"\\ud83d\\ude00\":5,\"\\u0080\":6,\"\\u00f6\":7}", true);
+	$want = json_decode("[\"\\r\",\"1\",\"\\u0080\",\"\\u00f6\",\"\\u20ac\",\"\\ud83d\\ude00\",\"\\ufb33\"]", true);
+	$got = Sablier\CryptoDeclaration::jcs($in);
+	$order = array_keys(json_decode($got, true));
+	if (array_map("strval", $order) !== $want) { fwrite(STDERR, "✗ jcs: members not in UTF-16 order: $got\n"); exit(1); }
+	$s = Sablier\CryptoDeclaration::jcs(["a" => "x/y\n\u{000f}é\"\\", "b" => [true, null, 0, -3]]);
+	if ($s !== "{\"a\":\"x/y\\n\\u000fé\\\"\\\\\",\"b\":[true,null,0,-3]}") { fwrite(STDERR, "✗ jcs: escapes or literals: $s\n"); exit(1); }
+	try { Sablier\CryptoDeclaration::jcs(["x" => 1.5]); fwrite(STDERR, "✗ jcs: a float was canonicalised\n"); exit(1); } catch (InvalidArgumentException) {}
+' || exit 1
+printf '  ✓ %-24s %-10s %s\n' "crypto-declaration" "jcs" "RFC 8785 order and escapes"
+
+cd_dir=$(mktemp -d)
+cp tests/fixtures/sample/sablier.json "$cd_dir/sablier.json"
+./bin/sablier keygen --out="$cd_dir/k.key" > "$cd_dir/keygen.txt" 2>&1
+php -r '
+	$t = file_get_contents($argv[2]);
+	preg_match("/\"signing_public_key\": \"([^\"]+)\"/", $t, $ed);
+	preg_match("/\"signing_public_key_pq\": (\".*?\")\s*$/m", $t, $pq);
+	$d = json_decode(file_get_contents($argv[1]), true);
+	$d["signing_public_key"] = $ed[1];
+	if ($pq) { $d["signing_public_key_pq"] = json_decode($pq[1]); }
+	foreach ($d["domains"] as $n => $dom) { $d["domains"][$n]["declared_by"] = "Test Operator"; $d["domains"][$n]["declared_on"] = "2026-12-15"; }
+	file_put_contents($argv[1], json_encode($d, JSON_PRETTY_PRINT));
+' "$cd_dir/sablier.json" "$cd_dir/keygen.txt"
+if [ "$(openssl list -signature-algorithms 2>/dev/null | grep -ci ML-DSA-65)" != "0" ]; then
+	./bin/sablier publish-declaration "$cd_dir/sablier.json" --host=example.com --sign="$cd_dir/k.key" --out="$cd_dir/wk" >/dev/null 2>&1 \
+		|| { echo "✗ crypto-declaration: nothing published"; rm -rf "$cd_dir"; exit 1; }
+	if ! ./bin/sablier check-declaration example.com --declaration="$cd_dir/wk/crypto-declaration.json" --offline >/dev/null 2>&1; then
+		echo "✗ crypto-declaration: a fresh declaration does not verify"
+		rm -rf "$cd_dir"; exit 1
+	fi
+	printf '  ✓ %-24s %-10s %s\n' "crypto-declaration" "publish" "signed twice, verifies"
+
+	# Every attack must fail: a changed decision, another host, a dropped or
+	# altered ML-DSA signature, a key the declaration does not name.
+	for attack in lifetime host mldsa-dropped mldsa-altered; do
+		cp "$cd_dir/wk/crypto-declaration.json" "$cd_dir/a.json"
+		cp "$cd_dir/wk/crypto-declaration.json.sig" "$cd_dir/a.json.sig"
+		host=example.com
+		case $attack in
+			lifetime) php -r '$d = json_decode(file_get_contents($argv[1]), true); $d["data"][0]["lifetime_years"] += 1; file_put_contents($argv[1], json_encode($d));' "$cd_dir/a.json" ;;
+			host) host=example.org ;;
+			mldsa-dropped) php -r '$s = json_decode(file_get_contents($argv[1]), true); unset($s["signatures"]["ml-dsa-65"]); file_put_contents($argv[1], json_encode($s));' "$cd_dir/a.json.sig" ;;
+			mldsa-altered) php -r '$s = json_decode(file_get_contents($argv[1]), true); $b = base64_decode($s["signatures"]["ml-dsa-65"]); $b[10] = chr(ord($b[10]) ^ 1); $s["signatures"]["ml-dsa-65"] = base64_encode($b); file_put_contents($argv[1], json_encode($s));' "$cd_dir/a.json.sig" ;;
+		esac
+		if ./bin/sablier check-declaration "$host" --declaration="$cd_dir/a.json" --offline >/dev/null 2>&1; then
+			echo "✗ crypto-declaration: attack \"$attack\" verified as valid"
+			rm -rf "$cd_dir"; exit 1
+		fi
+	done
+	printf '  ✓ %-24s %-10s %s\n' "crypto-declaration" "attacks" "decision, host, ML-DSA dropped or altered"
+
+	./bin/sablier keygen --out="$cd_dir/other.key" >/dev/null 2>&1
+	if ./bin/sablier publish-declaration "$cd_dir/sablier.json" --host=example.com --sign="$cd_dir/other.key" --out="$cd_dir/wk2" >/dev/null 2>&1; then
+		echo "✗ crypto-declaration: published with a key the declaration does not name"
+		rm -rf "$cd_dir"; exit 1
+	fi
+	printf '  ✓ %-24s %-10s %s\n' "crypto-declaration" "other key" "refused"
+
+	# The DNS binding, without the network: a validated record naming these
+	# keys makes it valid, one naming others makes it invalid, none leaves it
+	# unbound.
+	php -r '
+		spl_autoload_register(static function (string $c): void { if (str_starts_with($c, "Sablier\\")) { $p = "src/".str_replace("\\", "/", substr($c, 8)).".php"; if (is_file($p)) { require $p; } } });
+		$d = file_get_contents($argv[1]); $s = file_get_contents($argv[1].".sig");
+		$rec = Sablier\CryptoDeclaration::txtRecord(json_decode($d, true)["keys"]);
+		$check = static fn (?array $txt, bool $v): string => Sablier\CryptoDeclaration::verify($d, $s, "example.com", $txt, $v)["outcome"];
+		$cases = [[[$rec], true, "valid"], [[$rec], false, "valid-unbound"], [[], true, "valid-unbound"], [["v=cd1; fp=".str_repeat("0", 64)], true, "invalid"], [null, false, "valid-unbound"]];
+		foreach ($cases as [$txt, $v, $want]) { $got = $check($txt, $v); if ($got !== $want) { fwrite(STDERR, "✗ crypto-declaration: binding gave $got, want $want\n"); exit(1); } }
+	' "$cd_dir/wk/crypto-declaration.json" || { rm -rf "$cd_dir"; exit 1; }
+	printf '  ✓ %-24s %-10s %s\n' "crypto-declaration" "dns" "bound, unbound, or bound to others"
+fi
+rm -rf "$cd_dir"
+
 # --- the one regime whose deadline is read off the data -------------------------
 # Every other regime is a pair of years. The EU roadmap classifies a use case by
 # the confidentiality it owes — high risk if a break after ten years or more

@@ -23,6 +23,7 @@ lesquelles un site fermé en veut un, sont dans [airgap.md](airgap.md) (en angla
 | `--anchor`, `anchor <fichier>` | les calendriers OpenTimestamps | une empreinte de l'empreinte et un nonce aléatoire |
 | `verify`, `anchor` sur une preuve | calendriers, explorateurs de blocs ou votre propre nœud | un engagement, une hauteur de bloc |
 | `advisories` | Docker Hub, les registres de la base de Trivy, Maven Central | une image, des téléchargements de base, les appels propres à Trivy |
+| `check-declaration <hôte>` | l'hôte que vous avez nommé, votre résolveur DNS | deux requêtes HTTPS pour sa déclaration, une question TXT |
 | `serve` | personne | il écoute ; il n'appelle pas |
 
 Sablier lui-même n'a ni télémétrie, ni vérification de mise à jour, ni remontée

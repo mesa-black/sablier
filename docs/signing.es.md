@@ -308,6 +308,28 @@ canal:
 sablier verify sablier.json.sig --declare=sablier.json --fingerprint="7D52 D126 …"
 ```
 
+### Publicar la declaración de un sitio
+
+`sablier.json` es lo que guarda un repositorio. Lo que un sitio publica sobre sí
+mismo sigue el formato del Internet-Draft
+[draft-nadaud-crypto-declaration](https://datatracker.ietf.org/doc/draft-nadaud-crypto-declaration/):
+las mismas decisiones para un host, en `/.well-known/crypto-declaration.json`,
+firmadas por completo en forma canónica JCS (RFC 8785) por las dos mitades de
+las claves declaradas, ambas exigidas, y vinculadas al dominio por un registro TXT.
+
+```bash
+sablier publish-declaration sablier.json --host=example.com --sign=sablier.key --out=public/.well-known
+sablier check-declaration example.com
+```
+
+`publish-declaration` muestra el registro TXT que hay que añadir en
+`_crypto-declaration.example.com`. `check-declaration` descarga los dos
+archivos, comprueba las dos firmas y lee ese registro: **válida** cuando un
+resolutor que valida DNSSEC lo respalda (con `dig`, que informa del indicador
+AD), **válida, no vinculada** cuando nada validado vincula las claves al
+dominio, **no verificada** cuando esta máquina no sabe comprobar ML-DSA-65
+—nunca se declara válida— e **inválida** en otro caso.
+
 ### Sellar datos, no solo un informe
 
 Un informe habla de un proyecto. Lo que un proyecto *publica* — un mes de

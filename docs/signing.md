@@ -350,6 +350,28 @@ the check that holds against that is the fingerprint, given by another channel:
 sablier verify sablier.json.sig --declare=sablier.json --fingerprint="7D52 D126 …"
 ```
 
+### Publishing the declaration a site makes
+
+`sablier.json` is what a repository keeps. What a site publishes about itself
+is the format of the Internet-Draft
+[draft-nadaud-crypto-declaration](https://datatracker.ietf.org/doc/draft-nadaud-crypto-declaration/):
+the same decisions for one host, at `/.well-known/crypto-declaration.json`,
+signed in full through JCS (RFC 8785) with both halves of the declared key set,
+both required, and bound to the domain by a TXT record.
+
+```bash
+sablier publish-declaration sablier.json --host=example.com --sign=sablier.key --out=public/.well-known
+sablier check-declaration example.com
+```
+
+`publish-declaration` prints the TXT record to add at
+`_crypto-declaration.example.com`. `check-declaration` fetches both files,
+checks both signatures, and reads that record: **valid** when a
+DNSSEC-validating resolver vouches for it (through `dig`, which reports the
+AD flag), **valid, unbound** when nothing validated binds the keys to the
+domain, **unverified** when this machine cannot check ML-DSA-65 — never
+reported as valid — and **invalid** otherwise.
+
 ### Sealing data, not only a report
 
 A report is about a project. What a project *publishes* — a month of

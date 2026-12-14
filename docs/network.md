@@ -22,6 +22,7 @@ switch that refuses all of it, and the reasons a closed site wants one, are in
 | `--anchor`, `anchor <file>` | OpenTimestamps calendars | a hash of the digest and a random nonce |
 | `verify`, `anchor` on a proof | calendars, block explorers or your own node | a commitment, a block height |
 | `advisories` | Docker Hub, Trivy's database registries, Maven Central | an image pull, database downloads, Trivy's own calls |
+| `check-declaration <host>` | the host you named, your DNS resolver | two HTTPS requests for its declaration, one TXT question |
 | `serve` | nobody | it listens; it does not call |
 
 Sablier itself has no telemetry, no update check and no error reporting, and

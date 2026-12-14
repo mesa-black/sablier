@@ -112,7 +112,13 @@ final class MlDsa
     }
 
     /** The detached signature, base64, or null when this machine cannot make one. */
-    public static function sign(string $payload, string $secretPem): ?string
+    /**
+     * With a context string (FIPS 204, Section 5.2) when the format asks for
+     * one: the draft signs crypto-declaration/1 under its own label, so that a
+     * signature made for one purpose cannot be presented as one made for
+     * another. Reports sign without, as they always have.
+     */
+    public static function sign(string $payload, string $secretPem, string $context = ''): ?string
     {
         $binary = self::binary();
         if ($binary === null || !self::available() || !str_contains($secretPem, 'PRIVATE KEY')) {
@@ -129,8 +135,8 @@ final class MlDsa
         // -rawin: ML-DSA signs the message itself. There is no digest to pass,
         // which is exactly why PHP's own API cannot express this call.
         @shell_exec(\sprintf(
-            '%s pkeyutl -sign -rawin -inkey %s -in %s -out %s 2>/dev/null',
-            escapeshellarg($binary), escapeshellarg($key), escapeshellarg($message), escapeshellarg($signature),
+            '%s pkeyutl -sign -rawin -inkey %s -in %s -out %s%s 2>/dev/null',
+            escapeshellarg($binary), escapeshellarg($key), escapeshellarg($message), escapeshellarg($signature), self::context($context),
         ));
 
         $bytes = (string) @file_get_contents($signature);
@@ -146,7 +152,7 @@ final class MlDsa
      * Collapsing the third into "invalid" would turn an old OpenSSL into a
      * forgery accusation.
      */
-    public static function verify(string $payload, string $signatureBase64, string $publicPem): ?bool
+    public static function verify(string $payload, string $signatureBase64, string $publicPem, string $context = ''): ?bool
     {
         $binary = self::binary();
         $bytes = base64_decode($signatureBase64, true);
@@ -162,12 +168,25 @@ final class MlDsa
         file_put_contents($signature, $bytes);
 
         $output = (string) @shell_exec(\sprintf(
-            '%s pkeyutl -verify -rawin -pubin -inkey %s -in %s -sigfile %s 2>&1',
-            escapeshellarg($binary), escapeshellarg($key), escapeshellarg($message), escapeshellarg($signature),
+            '%s pkeyutl -verify -rawin -pubin -inkey %s -in %s -sigfile %s%s 2>&1',
+            escapeshellarg($binary), escapeshellarg($key), escapeshellarg($message), escapeshellarg($signature), self::context($context),
         ));
         self::shred($key, $message, $signature);
 
         return str_contains(strtolower($output), 'verified successfully');
+    }
+
+    /** The context string as an option of pkeyutl, or nothing. Printable ASCII only. */
+    private static function context(string $context): string
+    {
+        if ($context === '') {
+            return '';
+        }
+        if (preg_match('/^[\x21-\x7e]{1,255}$/', $context) !== 1) {
+            throw new \InvalidArgumentException('an ML-DSA context string is printable ASCII, 255 bytes at most');
+        }
+
+        return ' -pkeyopt '.escapeshellarg('context-string:'.$context);
     }
 
     private static function binary(): ?string

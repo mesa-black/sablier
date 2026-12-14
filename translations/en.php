@@ -226,6 +226,8 @@ return [
   bin/sablier advisories <path>     collect published vulnerabilities of the dependencies
   bin/sablier accept <fingerprint> --reason=…  accept a finding, with its expiry date
   bin/sablier endorse <sablier.json>  sign the declaration: the durations, by whoever commits to them
+  bin/sablier publish-declaration <sablier.json> --host=H --sign=KEY  the site\'s declaration, draft-nadaud-crypto-declaration
+  bin/sablier check-declaration <host>  check a site\'s declaration: both signatures and the DNS binding
   bin/sablier keygen                write a signing key (default: sablier.key)
   bin/sablier verify <file.sig>     check a signature, its attested date, its anchoring and its chain
   bin/sablier seal <directory>      seal every file of a directory: a signed list, its attested date, its anchoring
@@ -921,6 +923,30 @@ openssl ts -verify -digest %1$s -in %2$s -CAfile "$CA" -untrusted chain.pem',
     'verify.page.prefix' => "page signature %s: ",
     'seal.hybrid' => 'This report carries two signatures: Ed25519, verifiable anywhere, and %s, which resists the known quantum algorithms. Neither replaces the other — it is the hybridation ANSSI asks for, applied to the document itself.',
     'seal.single' => 'This report carries an Ed25519 signature only: the machine that produced it could not make a post-quantum one (OpenSSL 3.5 or newer is needed).',
+    'cd.publish_usage' => 'usage: sablier publish-declaration <sablier.json> --host=<host> --sign=<key> [--out=<directory>]',
+    'cd.check_usage' => 'usage: sablier check-declaration <host> [--declaration=FILE [--endorsement=FILE]] [--offline] [--fingerprint=F]',
+    'cd.out_unwritable' => 'cannot write to %s',
+    'cd.published' => '%s and its .sig written: %d categories of data, signed with Ed25519 and ML-DSA-65.',
+    'cd.publish_dns' => 'Publish this record in the zone, signed with DNSSEC: it binds the keys to the domain.',
+    'cd.outcome.valid' => 'valid: both signatures hold, and a DNSSEC-validated record binds the keys to the domain',
+    'cd.outcome.valid-unbound' => 'valid, unbound: both signatures hold, but nothing validated binds the keys to the domain',
+    'cd.outcome.unverified' => 'unverified: this machine cannot check ML-DSA-65 (OpenSSL 3.5 is needed); not reported as valid',
+    'cd.outcome.invalid' => 'invalid',
+    'cd.valid' => 'the record at _crypto-declaration names this key set, and the resolver validated it',
+    'cd.unbound_unvalidated' => 'the record names this key set, but the answer was not DNSSEC-validated here',
+    'cd.unbound_absent' => 'no record at _crypto-declaration names this key set',
+    'cd.unverified' => 'the Ed25519 signature holds; the ML-DSA-65 one could not be checked here',
+    'cd.unreadable' => 'the declaration or its endorsement is not a JSON object',
+    'cd.version' => 'not version 1 of the format',
+    'cd.member' => 'a required member is missing or of the wrong type',
+    'cd.host' => 'the declaration is for another host',
+    'cd.keys' => 'the keys are not an Ed25519 and an ML-DSA-65 public key',
+    'cd.endorsement' => 'the endorsement is malformed',
+    'cd.canonical' => 'the declaration has no canonical form (a float, or a string that is not UTF-8)',
+    'cd.ed25519' => 'the Ed25519 signature does not hold: the declaration changed, or another key signed it',
+    'cd.mldsa' => 'the ML-DSA-65 signature does not hold',
+    'cd.dns_other' => 'a DNSSEC-validated record names another key set',
+    'cd.fingerprint' => 'key set fingerprint %s',
     'verify.missing_hybrid' => 'the post-quantum signature is missing, and the declaration names a post-quantum key',
     'cli.endorse_wrong_key' => 'the declaration names its signing keys, and this key is not one of them (%s): endorse it with the key it names',
     'verify.wrong_key_pq' => 'the post-quantum key in this file is not the one the declaration vouches for',

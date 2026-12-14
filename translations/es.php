@@ -226,6 +226,8 @@ return [
   bin/sablier advisories <ruta>     recopilar las vulnerabilidades publicadas de las dependencias
   bin/sablier accept <huella> --reason=…  aceptar un hallazgo, con su fecha de caducidad
   bin/sablier endorse <sablier.json>  firmar la declaración: las duraciones, por quien se compromete
+  bin/sablier publish-declaration <sablier.json> --host=H --sign=CLAVE  la declaración del sitio, draft-nadaud-crypto-declaration
+  bin/sablier check-declaration <host>  comprobar la declaración de un sitio: las dos firmas y el vínculo DNS
   bin/sablier keygen                escribir una clave de firma (por defecto: sablier.key)
   bin/sablier verify <archivo.sig>  verificar una firma, su fecha atestiguada, su anclaje y su cadena
   bin/sablier seal <directorio>     sellar cada archivo de un directorio: una lista firmada, su fecha atestiguada, su anclaje
@@ -921,6 +923,30 @@ openssl ts -verify -digest %1$s -in %2$s -CAfile "$CA" -untrusted chain.pem',
     'verify.page.prefix' => "firma de la página %s: ",
     'seal.hybrid' => 'Este informe lleva dos firmas: Ed25519, verificable en cualquier parte, y %s, que resiste a los algoritmos cuánticos conocidos. Ninguna sustituye a la otra: es la hibridación que pide la ANSSI, aplicada al propio documento.',
     'seal.single' => 'Este informe solo lleva una firma Ed25519: la máquina que lo produjo no sabía hacer una firma post-cuántica (se necesita OpenSSL 3.5 o posterior).',
+    'cd.publish_usage' => 'uso: sablier publish-declaration <sablier.json> --host=<host> --sign=<clave> [--out=<carpeta>]',
+    'cd.check_usage' => 'uso: sablier check-declaration <host> [--declaration=ARCHIVO [--endorsement=ARCHIVO]] [--offline] [--fingerprint=F]',
+    'cd.out_unwritable' => 'no se puede escribir en %s',
+    'cd.published' => '%s y su .sig escritos: %d categorías de datos, firmadas con Ed25519 y ML-DSA-65.',
+    'cd.publish_dns' => 'Publique este registro en la zona, firmada con DNSSEC: vincula las claves al dominio.',
+    'cd.outcome.valid' => 'válida: las dos firmas se sostienen, y un registro validado con DNSSEC vincula las claves al dominio',
+    'cd.outcome.valid-unbound' => 'válida, no vinculada: las dos firmas se sostienen, pero nada validado vincula las claves al dominio',
+    'cd.outcome.unverified' => 'no verificada: esta máquina no sabe comprobar ML-DSA-65 (hace falta OpenSSL 3.5); no se declara válida',
+    'cd.outcome.invalid' => 'inválida',
+    'cd.valid' => 'el registro _crypto-declaration nombra estas claves, y el resolutor lo validó',
+    'cd.unbound_unvalidated' => 'el registro nombra estas claves, pero la respuesta no se validó con DNSSEC aquí',
+    'cd.unbound_absent' => 'ningún registro _crypto-declaration nombra estas claves',
+    'cd.unverified' => 'la firma Ed25519 se sostiene; la ML-DSA-65 no pudo comprobarse aquí',
+    'cd.unreadable' => 'la declaración o su respaldo no es un objeto JSON',
+    'cd.version' => 'no es la versión 1 del formato',
+    'cd.member' => 'falta un miembro obligatorio o no tiene el tipo correcto',
+    'cd.host' => 'la declaración es de otro host',
+    'cd.keys' => 'las claves no son una clave pública Ed25519 y una ML-DSA-65',
+    'cd.endorsement' => 'el respaldo está mal formado',
+    'cd.canonical' => 'la declaración no tiene forma canónica (un número con decimales, o una cadena que no es UTF-8)',
+    'cd.ed25519' => 'la firma Ed25519 no se sostiene: la declaración cambió, u otra clave la firmó',
+    'cd.mldsa' => 'la firma ML-DSA-65 no se sostiene',
+    'cd.dns_other' => 'un registro validado con DNSSEC nombra otras claves',
+    'cd.fingerprint' => 'huella de las claves %s',
     'verify.missing_hybrid' => 'falta la firma post-cuántica, y la declaración nombra una clave post-cuántica',
     'cli.endorse_wrong_key' => 'la declaración nombra sus claves de firma y esta no es una de ellas (%s): respáldela con la clave que nombra',
     'verify.wrong_key_pq' => 'la clave post-cuántica de este archivo no es la que la declaración reconoce',

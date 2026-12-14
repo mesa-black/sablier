@@ -315,6 +315,28 @@ transmise par un autre canal :
 sablier verify sablier.json.sig --declare=sablier.json --fingerprint="7D52 D126 …"
 ```
 
+### Publier la déclaration d'un site
+
+`sablier.json` est ce que garde un dépôt. Ce qu'un site publie sur lui-même suit
+le format de l'Internet-Draft
+[draft-nadaud-crypto-declaration](https://datatracker.ietf.org/doc/draft-nadaud-crypto-declaration/) :
+les mêmes décisions pour un hôte, à `/.well-known/crypto-declaration.json`,
+signées en entier sous forme canonique JCS (RFC 8785) par les deux moitiés des
+clés déclarées, toutes deux exigées, et liées au domaine par un enregistrement TXT.
+
+```bash
+sablier publish-declaration sablier.json --host=example.com --sign=sablier.key --out=public/.well-known
+sablier check-declaration example.com
+```
+
+`publish-declaration` affiche l'enregistrement TXT à ajouter en
+`_crypto-declaration.example.com`. `check-declaration` récupère les deux
+fichiers, vérifie les deux signatures et lit cet enregistrement : **valide**
+quand un résolveur qui valide DNSSEC s'en porte garant (par `dig`, qui rapporte
+le drapeau AD), **valide, non liée** quand rien de validé ne lie les clés au
+domaine, **non vérifiée** quand cette machine ne sait pas vérifier ML-DSA-65 —
+jamais déclarée valide — et **invalide** sinon.
+
 ### Sceller des données, pas seulement un rapport
 
 Un rapport parle d'un projet. Ce qu'un projet *publie* — un mois de mesures, un

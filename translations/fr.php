@@ -235,6 +235,8 @@ return [
   bin/sablier advisories <chemin>   collecter les vulnérabilités publiées des dépendances
   bin/sablier accept <empreinte> --reason=…  accepter un constat, avec sa date d\'expiration
   bin/sablier endorse <sablier.json>  signer la déclaration : les durées, par qui s\'y engage
+  bin/sablier publish-declaration <sablier.json> --host=H --sign=CLÉ  la déclaration du site, draft-nadaud-crypto-declaration
+  bin/sablier check-declaration <hôte>  vérifier la déclaration d\'un site : les deux signatures et le lien DNS
   bin/sablier keygen                écrire une clé de signature (défaut : sablier.key)
   bin/sablier verify <fichier.sig>  vérifier une signature, sa date attestée, son ancrage et sa chaîne
   bin/sablier seal <dossier>        sceller chaque fichier d\'un dossier : une liste signée, sa date attestée, son ancrage
@@ -930,6 +932,30 @@ openssl ts -verify -digest %1$s -in %2$s -CAfile "$CA" -untrusted chain.pem',
     'verify.page.prefix' => "signature de la page %s : ",
     'seal.hybrid' => "Ce rapport porte deux signatures : Ed25519, vérifiable partout, et %s, qui résiste aux algorithmes quantiques connus. Aucune ne remplace l'autre — c'est l'hybridation que l'ANSSI demande, appliquée ici au document lui-même.",
     'seal.single' => "Ce rapport ne porte qu'une signature Ed25519 : la machine qui l'a produit ne savait pas faire de signature post-quantique (OpenSSL 3.5 ou plus récent est nécessaire).",
+    'cd.publish_usage' => 'usage : sablier publish-declaration <sablier.json> --host=<hôte> --sign=<clé> [--out=<dossier>]',
+    'cd.check_usage' => 'usage : sablier check-declaration <hôte> [--declaration=FICHIER [--endorsement=FICHIER]] [--offline] [--fingerprint=F]',
+    'cd.out_unwritable' => 'impossible d\'écrire dans %s',
+    'cd.published' => '%s et sa .sig écrits : %d catégories de données, signées en Ed25519 et en ML-DSA-65.',
+    'cd.publish_dns' => 'Publiez cet enregistrement dans la zone, signée en DNSSEC : il lie les clés au domaine.',
+    'cd.outcome.valid' => 'valide : les deux signatures tiennent, et un enregistrement validé en DNSSEC lie les clés au domaine',
+    'cd.outcome.valid-unbound' => 'valide, non liée : les deux signatures tiennent, mais rien de validé ne lie les clés au domaine',
+    'cd.outcome.unverified' => 'non vérifiée : cette machine ne sait pas vérifier ML-DSA-65 (il faut OpenSSL 3.5) ; pas déclarée valide',
+    'cd.outcome.invalid' => 'invalide',
+    'cd.valid' => 'l\'enregistrement _crypto-declaration nomme ces clés, et le résolveur l\'a validé',
+    'cd.unbound_unvalidated' => 'l\'enregistrement nomme ces clés, mais la réponse n\'a pas été validée en DNSSEC ici',
+    'cd.unbound_absent' => 'aucun enregistrement _crypto-declaration ne nomme ces clés',
+    'cd.unverified' => 'la signature Ed25519 tient ; la ML-DSA-65 n\'a pas pu être vérifiée ici',
+    'cd.unreadable' => 'la déclaration ou son endossement n\'est pas un objet JSON',
+    'cd.version' => 'pas la version 1 du format',
+    'cd.member' => 'un membre obligatoire manque ou n\'a pas le bon type',
+    'cd.host' => 'la déclaration est celle d\'un autre hôte',
+    'cd.keys' => 'les clés ne sont pas une clé publique Ed25519 et une ML-DSA-65',
+    'cd.endorsement' => 'l\'endossement est mal formé',
+    'cd.canonical' => 'la déclaration n\'a pas de forme canonique (un nombre à virgule, ou une chaîne qui n\'est pas en UTF-8)',
+    'cd.ed25519' => 'la signature Ed25519 ne tient pas : la déclaration a changé, ou une autre clé l\'a signée',
+    'cd.mldsa' => 'la signature ML-DSA-65 ne tient pas',
+    'cd.dns_other' => 'un enregistrement validé en DNSSEC nomme d\'autres clés',
+    'cd.fingerprint' => 'empreinte des clés %s',
     'verify.missing_hybrid' => 'la signature post-quantique manque, alors que la déclaration nomme une clé post-quantique',
     'cli.endorse_wrong_key' => 'la déclaration nomme ses clés de signature, et celle-ci n\'en est pas une (%s) : endossez-la avec la clé qu\'elle nomme',
     'verify.wrong_key_pq' => "la clé post-quantique de ce fichier n'est pas celle que la déclaration reconnaît",

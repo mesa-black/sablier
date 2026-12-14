@@ -38,6 +38,7 @@ use Sablier\Baseline;
 use Sablier\Breach;
 use Sablier\Catalogue;
 use Sablier\Crossings;
+use Sablier\CryptoDeclaration;
 use Sablier\Cbom;
 use Sablier\Declaration;
 use Sablier\Docker;
@@ -1856,6 +1857,135 @@ if ($command === 'advisories') {
 }
 
 // --- probe only: bin/sablier probe example.org --------------------------
+/**
+ * The site's declaration in the format of draft-nadaud-crypto-declaration-00:
+ * the decisions of sablier.json for one host, signed in full by both halves of
+ * the declared key set, and the TXT record that binds that key set to the
+ * domain. Written to a directory the site serves as /.well-known/.
+ */
+if ($command === 'publish-declaration') {
+    $source = $argv[2] ?? '';
+    $host = '';
+    $key = '';
+    $out = '.';
+    foreach (\array_slice($argv, 3) as $arg) {
+        if (preg_match('/^--host=(.+)$/', $arg, $m) === 1) {
+            $host = $m[1];
+        } elseif (preg_match('/^--sign=(.+)$/', $arg, $m) === 1) {
+            $key = $m[1];
+        } elseif (preg_match('/^--out=(.+)$/', $arg, $m) === 1) {
+            $out = $m[1];
+        }
+    }
+    if (!is_file($source) || $host === '' || !is_file($key)) {
+        fwrite(\STDERR, '✗ '.Lang::t('cd.publish_usage')."\n");
+        exit(1);
+    }
+    $pqPath = Signature::hybridKeyPath($key);
+    try {
+        $doc = CryptoDeclaration::fromDeclaration(Declaration::load($source), $host);
+        $endorsement = CryptoDeclaration::sign(
+            $doc,
+            trim((string) file_get_contents($key)),
+            is_file($pqPath) ? (string) file_get_contents($pqPath) : '',
+        );
+    } catch (\RuntimeException|\InvalidArgumentException $e) {
+        fwrite(\STDERR, '✗ '.$e->getMessage()."\n");
+        exit(1);
+    }
+    if (!is_dir($out) && !@mkdir($out, 0o755, true)) {
+        fwrite(\STDERR, '✗ '.Lang::t('cd.out_unwritable', $out)."\n");
+        exit(1);
+    }
+    $flags = \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE;
+    file_put_contents($out.'/crypto-declaration.json', json_encode($doc, $flags)."\n");
+    file_put_contents($out.'/crypto-declaration.json.sig', json_encode($endorsement, $flags)."\n");
+    $record = CryptoDeclaration::txtRecord(Value::map($doc['keys']));
+    printf("  %s\n\n    %s.%s. IN TXT \"%s\"\n\n  %s\n",
+        Lang::t('cd.published', $out.'/crypto-declaration.json', \count(Value::map($doc['data']))),
+        CryptoDeclaration::DNS_LABEL, Value::string($doc['host']), $record,
+        Lang::t('cd.publish_dns'));
+    exit(0);
+}
+
+/**
+ * The verification of the draft's Section 7. Given a host, it fetches both
+ * files over HTTPS and asks the resolver for the TXT record; given the files,
+ * it reads them and asks the DNS only if --host names where they come from and
+ * --offline is absent. The resolver's DNSSEC answer is trusted through `dig`
+ * (the AD flag); without dig, the binding is reported as not validated rather
+ * than assumed.
+ */
+if ($command === 'check-declaration') {
+    $host = '';
+    $declarationFile = '';
+    $endorsementFile = '';
+    $offline = false;
+    $claimed = '';
+    foreach (\array_slice($argv, 2) as $arg) {
+        if (preg_match('/^--declaration=(.+)$/', $arg, $m) === 1) {
+            $declarationFile = $m[1];
+        } elseif (preg_match('/^--endorsement=(.+)$/', $arg, $m) === 1) {
+            $endorsementFile = $m[1];
+        } elseif (preg_match('/^--host=(.+)$/', $arg, $m) === 1) {
+            $host = $m[1];
+        } elseif (preg_match('/^--fingerprint=(.+)$/', $arg, $m) === 1) {
+            $claimed = $m[1];
+        } elseif ($arg === '--offline') {
+            $offline = true;
+        } elseif (!str_starts_with($arg, '--')) {
+            $host = $arg;
+        }
+    }
+    $host = strtolower(trim($host));
+    if ($host === '') {
+        fwrite(\STDERR, '✗ '.Lang::t('cd.check_usage')."\n");
+        exit(1);
+    }
+    if ($declarationFile !== '') {
+        $declarationJson = (string) @file_get_contents($declarationFile);
+        $endorsementJson = (string) @file_get_contents($endorsementFile !== '' ? $endorsementFile : $declarationFile.'.sig');
+    } else {
+        $context = stream_context_create(['http' => ['timeout' => 10, 'follow_location' => 0], 'ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+        $base = 'https://'.$host.CryptoDeclaration::PATH;
+        $declarationJson = (string) @file_get_contents($base, false, $context);
+        $endorsementJson = (string) @file_get_contents($base.'.sig', false, $context);
+    }
+
+    $txt = null;
+    $validated = false;
+    if (!$offline) {
+        $name = CryptoDeclaration::DNS_LABEL.'.'.$host;
+        $dig = trim((string) @shell_exec('command -v dig 2>/dev/null'));
+        if ($dig !== '') {
+            $answer = (string) @shell_exec(\sprintf('%s +dnssec +noall +comments +answer TXT %s 2>/dev/null', escapeshellarg($dig), escapeshellarg($name)));
+            $validated = preg_match('/;; flags:[^;]*\bad\b/', $answer) === 1;
+            preg_match_all('/\sTXT\s+(.+)$/m', $answer, $rows);
+            $txt = array_map(static fn (string $r): string => implode('', array_map(
+                static fn (string $s): string => stripcslashes($s),
+                preg_match_all('/"((?:[^"\\\\]|\\\\.)*)"/', $r, $s) > 0 ? $s[1] : [],
+            )), $rows[1]);
+        } else {
+            $records = @dns_get_record($name, \DNS_TXT);
+            $txt = \is_array($records) ? array_map(static fn (array $r): string => Value::string($r['txt'] ?? null), $records) : [];
+        }
+    }
+
+    $result = CryptoDeclaration::verify($declarationJson, $endorsementJson, $host, $txt, $validated);
+    printf("  %s\n", Lang::t('cd.outcome.'.$result['outcome']));
+    printf("  %s\n", Lang::t($result['reason']));
+    $held = \in_array($result['outcome'], ['valid', 'valid-unbound'], true);
+    if ($result['fingerprint'] !== '') {
+        printf("  %s\n", Lang::t('cd.fingerprint', $result['fingerprint']));
+        if ($claimed !== '') {
+            $same = hash_equals(strtolower($result['fingerprint']), strtolower((string) preg_replace('/[^0-9A-Fa-f]/', '', $claimed)));
+            printf("  %s\n", Lang::t($same ? 'seal.fingerprint.match' : 'seal.fingerprint.differs', $result['fingerprint']));
+            $held = $held && $same;
+        }
+    }
+    exit($held ? 0 : 1);
+}
+
 if ($command === 'probe') {
     if (Airgap::on()) {
         Airgap::refuse('probe');
