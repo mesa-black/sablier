@@ -4,6 +4,30 @@ A tool that demands dated decisions of its users owes them one of its own.
 Each entry says what changed and, where it matters, why — the reasoning is in
 the commit messages, and this page is the map.
 
+## v0.21.0 — 2026-12-15
+
+The declaration a site publishes, in the format of an Internet-Draft.
+
+### `publish-declaration` and `check-declaration`
+
+[draft-nadaud-crypto-declaration-00](https://datatracker.ietf.org/doc/draft-nadaud-crypto-declaration/)
+defines `/.well-known/crypto-declaration.json`: the decisions of `sablier.json`
+for one host — who declared them and when, the deadlines as years, the data
+categories and their lifetimes, the key set — signed in full through the JSON
+Canonicalization Scheme (RFC 8785) with Ed25519 and ML-DSA-65, both required,
+the ML-DSA signature under its own context string, and bound to the domain by a
+TXT record at `_crypto-declaration`, which DNSSEC protects.
+
+`publish-declaration` writes the declaration and its endorsement and prints the
+record to add. `check-declaration` fetches both from a host, checks both
+signatures and the record, and answers valid, valid but unbound, unverified
+(this machine cannot check ML-DSA-65: never reported as valid) or invalid.
+`docs/network.md` lists what it sends.
+
+`sablier.json` and its endorsement are unchanged: they are what a repository
+keeps and the reports are checked against. The new file is what a site says
+about itself, and the format the draft asks IANA to register.
+
 ## v0.20.0 — 2026-12-15
 
 An endorsement holds only for the keys the declaration names.
