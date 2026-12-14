@@ -294,6 +294,20 @@ respaldada al final de una entrevista, ante la persona que la declaró, es
 exactamente el caso para el que se inventó esa clave: nada que almacenar, nada que
 rotar, y la huella viaja por el canal que ya prueba quién es.
 
+Una declaración que nombra sus claves (`signing_public_key`, y
+`signing_public_key_pq` para la mitad post-cuántica) queda sujeta a ellas desde
+la 0.20: `endorse` rechaza cualquier otra clave, y `verify` comprueba el respaldo
+con esas claves en lugar de con la escrita en el `.sig`. Antes, cualquiera podía
+cambiar una decisión, firmar el archivo con su propia clave y leer «válida».
+Donde se nombra una clave post-cuántica, la mitad ML-DSA ya no puede retirarse.
+Y como quien puede cambiar la declaración puede cambiar también las claves que
+contiene, la comprobación que resiste a eso es la huella, transmitida por otro
+canal:
+
+```bash
+sablier verify sablier.json.sig --declare=sablier.json --fingerprint="7D52 D126 …"
+```
+
 ### Sellar datos, no solo un informe
 
 Un informe habla de un proyecto. Lo que un proyecto *publica* — un mes de

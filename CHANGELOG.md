@@ -4,6 +4,41 @@ A tool that demands dated decisions of its users owes them one of its own.
 Each entry says what changed and, where it matters, why — the reasoning is in
 the commit messages, and this page is the map.
 
+## v0.20.0 — 2026-12-15
+
+An endorsement holds only for the keys the declaration names.
+
+### Security: a re-signed declaration verified as valid
+
+Until this version, `verify` checked an endorsement with the key written in
+the `.sig` beside the declaration. Change a decision in `sablier.json`, sign it
+with a key of your own, and the result read "valid": the signature was correct,
+for a key nobody had vouched for. Reports were already checked against the
+keys the declaration names; the declaration itself was not.
+
+It is now. `endorse` refuses a key the declaration does not name, `verify`
+checks the endorsement against `signing_public_key` and `signing_public_key_pq`,
+and `verify --declare` compares the fingerprint given with `--fingerprint`,
+which it used to ignore. Because whoever can change the declaration can change
+the keys in it too, that fingerprint, given by another channel, remains the
+check that holds against a forger who rewrites both.
+
+Found while specifying the format for an Internet-Draft: writing down exactly
+what a verifier does is how it showed.
+
+### The post-quantum half cannot be dropped
+
+Where the declaration names an ML-DSA key, an endorsement or report without its
+ML-DSA signature is invalid, not "valid, Ed25519 only". A malformed ML-DSA half,
+or one that claims another algorithm, is invalid rather than "could not be
+checked here": only a machine without ML-DSA support leaves it unchecked.
+
+### An unknown regime is refused
+
+A misspelt regime used to be read as `general`, moving every deadline years
+later under an endorsement that stayed valid. It is now an error that names the
+regimes there are.
+
 ## v0.19.0 — 2026-12-09
 
 Go, read; and what leaves your machine, written down.

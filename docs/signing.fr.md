@@ -301,6 +301,20 @@ La clé est éphémère par défaut, comme celle des rapports. Une déclaration 
 cas pour lequel cette clé a été inventée : rien à stocker, rien à renouveler, et
 l'empreinte voyage par le canal qui prouve déjà qui elle est.
 
+Une déclaration qui nomme ses clés (`signing_public_key`, et
+`signing_public_key_pq` pour la moitié post-quantique) y est tenue, depuis la
+0.20 : `endorse` refuse toute autre clé, et `verify` vérifie l'endossement avec
+ces clés plutôt qu'avec celle écrite dans le `.sig`. Avant, n'importe qui
+pouvait changer une décision, signer le fichier avec sa propre clé et lire
+« valide ». Là où une clé post-quantique est nommée, la moitié ML-DSA ne peut
+plus être retirée. Et comme qui peut changer la déclaration peut aussi changer
+les clés qu'elle contient, la vérification qui tient contre cela est l'empreinte,
+transmise par un autre canal :
+
+```bash
+sablier verify sablier.json.sig --declare=sablier.json --fingerprint="7D52 D126 …"
+```
+
 ### Sceller des données, pas seulement un rapport
 
 Un rapport parle d'un projet. Ce qu'un projet *publie* — un mois de mesures, un

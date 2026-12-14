@@ -337,6 +337,19 @@ end of an interview, in front of the person who declared it, is exactly the case
 that key was invented for: nothing to store, nothing to rotate, and the
 fingerprint travels by the channel that already proves who they are.
 
+A declaration that names its keys (`signing_public_key`, and
+`signing_public_key_pq` for the post-quantum half) is held to them, since 0.20:
+`endorse` refuses any other key, and `verify` checks the endorsement against
+those keys rather than against the key written in the `.sig`. Before, anybody
+could change a decision, sign the file with a key of their own and read
+"valid". Where a post-quantum key is named, the ML-DSA half cannot be dropped.
+And because whoever can change the declaration can change the keys in it too,
+the check that holds against that is the fingerprint, given by another channel:
+
+```bash
+sablier verify sablier.json.sig --declare=sablier.json --fingerprint="7D52 D126 …"
+```
+
 ### Sealing data, not only a report
 
 A report is about a project. What a project *publishes* — a month of
