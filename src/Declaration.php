@@ -337,7 +337,13 @@ final class Declaration
         // printed before this setting existed.
         $regime = strtolower(Value::string($raw['regime'] ?? null, 'general'));
         $self->breachedOn = Value::string($raw['breached'] ?? null);
-        $self->regime = isset(self::REGIMES[$regime]) ? $regime : 'general';
+        // A regime nobody knows is refused, not read as `general`: a typo in
+        // `anssi` would otherwise move every deadline five years later, under
+        // an endorsement that stays valid, without a word.
+        if ($regime !== '' && !isset(self::REGIMES[$regime])) {
+            throw new \RuntimeException("unknown regime \"$regime\" in $path: one of ".implode(', ', array_keys(self::REGIMES)));
+        }
+        $self->regime = $regime === '' ? 'general' : $regime;
 
         // Two letters, lowercased, and nothing else read into it. `hds` is the
         // one regime that carries a country of its own — French health-data
@@ -553,6 +559,11 @@ final class Declaration
         $block = Value::map(json_decode((string) file_get_contents($this->path.'.sig'), true));
         /** @var array<string, mixed> $hybrid */
         $hybrid = Value::map($block['hybrid'] ?? null);
+        // Against the keys this declaration names, when it names them. Before
+        // 0.20 an endorsement was checked with the key written in the .sig
+        // itself: anybody could change the declaration, sign it with a key of
+        // their own and read "valid". The declared keys are what the reports
+        // are checked against already; the declaration is held to the same.
         $result = Signature::verify([
             'algorithm' => Value::string($block['algorithm'] ?? null),
             'digest' => Value::string($block['digest'] ?? null),
@@ -560,7 +571,7 @@ final class Declaration
             'public_key' => Value::string($block['public_key'] ?? null),
             'signature' => Value::string($block['signature'] ?? null),
             'hybrid' => $hybrid,
-        ], $this->digest());
+        ], $this->digest(), $this->signingPublicKey, $this->signingPublicKeyPq);
 
         $signedAt = \DateTimeImmutable::createFromFormat(
             \DateTimeInterface::ATOM,

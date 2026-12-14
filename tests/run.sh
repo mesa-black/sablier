@@ -3628,6 +3628,92 @@ fi
 printf '  ✓ %-24s %-10s %s\n' "endorse" "no file" "refuses to half-verify"
 rm -rf "$end"
 
+# --- an endorsement holds only for the keys the declaration names (0.20) ------
+# Before 0.20 the key came from the .sig itself: change the declaration, sign it
+# with a key of your own, and verify said "valid". Now the declared keys decide,
+# the second half cannot be stripped, and a fingerprint given by another channel
+# is honoured. Each attack below must fail.
+own=$(mktemp -d)
+cp -R tests/fixtures/sample/. "$own/"
+./bin/sablier keygen --out="$own/k.key" > "$own/keygen.txt" 2>&1
+php -r '
+	$t = file_get_contents($argv[2]);
+	preg_match("/\"signing_public_key\": \"([^\"]+)\"/", $t, $ed);
+	preg_match("/\"signing_public_key_pq\": (\".*?\")\s*$/m", $t, $pq);
+	$d = json_decode(file_get_contents($argv[1]), true);
+	$d["signing_public_key"] = $ed[1];
+	if ($pq) { $d["signing_public_key_pq"] = json_decode($pq[1]); }
+	file_put_contents($argv[1], json_encode($d, JSON_PRETTY_PRINT));
+' "$own/sablier.json" "$own/keygen.txt"
+./bin/sablier endorse "$own/sablier.json" --sign="$own/k.key" >/dev/null 2>&1
+if ! ./bin/sablier verify "$own/sablier.json.sig" --declare="$own/sablier.json" >/dev/null 2>&1; then
+	echo "✗ endorse: an endorsement by the declared key does not verify"
+	rm -rf "$own"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "endorse" "own key" "the declared key endorses"
+
+# Endorsing with another key is refused before anything is written.
+cp "$own/sablier.json.sig" "$own/good.sig"
+if ./bin/sablier endorse "$own/sablier.json" >/dev/null 2>&1; then
+	echo "✗ endorse: an ephemeral key endorsed a declaration that names its keys"
+	rm -rf "$own"; exit 1
+fi
+cmp -s "$own/sablier.json.sig" "$own/good.sig" || { echo "✗ endorse: a refused endorsement still overwrote the file"; rm -rf "$own"; exit 1; }
+printf '  ✓ %-24s %-10s %s\n' "endorse" "other key" "refused, nothing written"
+
+# The forgery: change a decision, re-sign with a key of one's own (made on a copy
+# that names no key), put the result beside the original.
+mkdir "$own/forge"
+php -r '
+	$d = json_decode(file_get_contents($argv[1]), true);
+	$d["domains"]["backups"]["lifetime_years"] = 1;
+	file_put_contents($argv[2], json_encode($d, JSON_PRETTY_PRINT));
+	unset($d["signing_public_key"], $d["signing_public_key_pq"]);
+	file_put_contents($argv[3], json_encode($d, JSON_PRETTY_PRINT));
+' "$own/sablier.json" "$own/forged.json" "$own/forge/sablier.json"
+./bin/sablier endorse "$own/forge/sablier.json" >/dev/null 2>&1
+cp "$own/forge/sablier.json.sig" "$own/forged.json.sig"
+if ./bin/sablier verify "$own/forged.json.sig" --declare="$own/forged.json" >/dev/null 2>&1; then
+	echo "✗ endorse: a declaration re-signed with another key verified as valid"
+	rm -rf "$own"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "endorse" "forged" "another key is refused"
+
+# Stripping the post-quantum half, on a machine that can sign it.
+if [ "$(openssl list -signature-algorithms 2>/dev/null | grep -ci ML-DSA-65)" != "0" ]; then
+	php -r '
+		$b = json_decode(file_get_contents($argv[1]), true);
+		unset($b["hybrid"]);
+		file_put_contents($argv[1], json_encode($b, JSON_PRETTY_PRINT));
+	' "$own/sablier.json.sig"
+	if ./bin/sablier verify "$own/sablier.json.sig" --declare="$own/sablier.json" >/dev/null 2>&1; then
+		echo "✗ endorse: an endorsement stripped of its ML-DSA half still verified"
+		rm -rf "$own"; exit 1
+	fi
+	cp "$own/good.sig" "$own/sablier.json.sig"
+	printf '  ✓ %-24s %-10s %s\n' "endorse" "downgrade" "the second half cannot be dropped"
+fi
+
+# A fingerprint given by another channel is compared, not ignored.
+if ./bin/sablier verify "$own/sablier.json.sig" --declare="$own/sablier.json" --fingerprint="0000 0000 0000 0000 0000 0000 0000 0000" >/dev/null 2>&1; then
+	echo "✗ endorse: a wrong fingerprint was ignored"
+	rm -rf "$own"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "endorse" "fingerprint" "a wrong one fails"
+
+# A regime nobody knows is refused, not read as general.
+php -r '
+	$d = json_decode(file_get_contents($argv[1]), true);
+	$d["regime"] = "ansi";
+	file_put_contents($argv[1], json_encode($d, JSON_PRETTY_PRINT));
+' "$own/sablier.json"
+if ./bin/sablier endorse "$own/sablier.json" --sign="$own/k.key" >/dev/null 2>&1; then
+	echo "✗ declaration: an unknown regime was accepted"
+	rm -rf "$own"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "declaration" "regime" "an unknown one is refused"
+rm -rf "$own"
+
 # --- the one regime whose deadline is read off the data -------------------------
 # Every other regime is a pair of years. The EU roadmap classifies a use case by
 # the confidentiality it owes — high risk if a break after ten years or more

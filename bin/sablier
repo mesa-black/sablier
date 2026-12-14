@@ -633,6 +633,14 @@ if ($command === 'endorse') {
     }
 
     $block = Signature::sign($endorsed->digest(), $secret, '', $pqSecret);
+    // A declaration that names its keys is endorsed with those keys and no
+    // other: since 0.20 its endorsement is checked against them, and a file
+    // signed with another key would only be written to be refused.
+    $held = Signature::verify($block, $endorsed->digest(), $endorsed->signingPublicKey, $endorsed->signingPublicKeyPq);
+    if (\in_array($held['reason'], ['verify.wrong_key', 'verify.wrong_key_pq', 'verify.missing_hybrid'], true)) {
+        fwrite(\STDERR, '✗ '.Lang::t('cli.endorse_wrong_key', Lang::t($held['reason']))."\n");
+        exit(1);
+    }
     if ($ephemeral) {
         $block['ephemeral'] = true;
         sodium_memzero($secret);
@@ -857,10 +865,20 @@ if ($command === 'verify') {
         }
         $endorsement = $declaration->endorsement();
         printf("  %s\n", Lang::t($endorsement === null ? 'verify.incomplete' : $endorsement['reason']));
+        $held = $endorsement !== null && $endorsement['valid'];
         if ($endorsement !== null) {
             printf("  %s\n", Lang::t('cli.endorse_state', $endorsement['signed_at'], $endorsement['fingerprint']));
+            // The fingerprint given by another channel, as for a seal or a
+            // page: the only check that holds when the declaration and its
+            // keys were changed together. Ignored here before 0.20.
+            if ($claimed !== '') {
+                $normalise = static fn (string $v): string => strtoupper((string) preg_replace('/[^0-9A-Fa-f]/', '', $v));
+                $same = hash_equals($normalise($endorsement['fingerprint']), $normalise($claimed));
+                printf("  %s\n", Lang::t($same ? 'seal.fingerprint.match' : 'seal.fingerprint.differs', $endorsement['fingerprint']));
+                $held = $held && $same;
+            }
         }
-        exit($endorsement !== null && $endorsement['valid'] ? 0 : 1);
+        exit($held ? 0 : 1);
     }
 
     // What a program reading the result needs, beside what a person reads:

@@ -399,7 +399,23 @@ final class Signature
         // "invalid" would turn a missing library into a forgery accusation.
         $hybrid = Value::map($block['hybrid'] ?? null);
         if ($hybrid === []) {
+            // Missing where the declaration names a post-quantum key: stripping
+            // the second half must not leave the first one standing as "valid".
+            if ($expectedPqKey !== null && $expectedPqKey !== '') {
+                return ['valid' => false, 'reason' => 'verify.missing_hybrid', 'hybrid' => 'absent'];
+            }
+
             return ['valid' => true, 'reason' => 'verify.valid', 'hybrid' => 'absent'];
+        }
+        if (Value::string($hybrid['algorithm'] ?? null) !== MlDsa::ALGORITHM) {
+            return ['valid' => false, 'reason' => 'verify.algorithm', 'hybrid' => 'invalid'];
+        }
+        // Malformed is a verdict, not "this machine cannot tell": only a
+        // missing OpenSSL may leave the second half unchecked.
+        $pqSignature = Value::string($hybrid['signature'] ?? null);
+        if (base64_decode($pqSignature, true) === false || $pqSignature === ''
+            || !str_contains(Value::string($hybrid['public_key'] ?? null), 'PUBLIC KEY')) {
+            return ['valid' => false, 'reason' => 'verify.malformed', 'hybrid' => 'invalid'];
         }
 
         // The second key is checked against the declaration too. Skipping that
