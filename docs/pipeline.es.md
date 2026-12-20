@@ -111,18 +111,17 @@ responde en el código de salida y solo escribe los archivos que usted pidió po
 Una herramienta que deja una página no solicitada en la raíz del repositorio de alguien
 en cada construcción está dejando estado detrás.
 
-## Los tres contenedores, y qué se afirma sobre ellos
+## Los dos contenedores, y qué se afirma sobre ellos
 
 Una herramienta que lee dónde están sus claves no tiene por qué decirle que ejecute
-imágenes que no ha mirado. Tres se nombran en este repositorio —`php:8.5-cli-alpine`
-para máquinas sin PHP, `ghcr.io/phpstan/phpstan` para el análisis estático, y el propio
-escáner— y un comando las vuelve a comprobar las tres:
+imágenes que no ha mirado. Dos se nombran en este repositorio —`php:8.5-cli-alpine`
+para máquinas sin PHP, y el propio escáner— y un comando vuelve a comprobar las dos:
 
 ```bash
 make cve
 ```
 
-Cada una de las tres está fijada **por huella**, no solo por etiqueta. Una
+Cada una está fijada **por huella**, no solo por etiqueta. Una
 etiqueta es un nombre y un nombre puede reapuntarse; `make cve` prueba algo sobre
 bytes, y esa prueba no valdría nada si los bytes pudieran cambiar bajo el nombre
 sobre el que se hizo. `make images` muestra a qué apuntan hoy esas etiquetas,
@@ -163,4 +162,8 @@ a un comando, y la contradicción también.
 
 El análisis estático corre a **nivel máximo** (`make phpstan`), en un contenedor por la
 misma razón: este proyecto no entrega ningún directorio `vendor/`, y una herramienta de
-calidad no es motivo para empezar uno.
+calidad no es motivo para empezar uno. Hasta el 2026-12-20 ese contenedor era la imagen
+de PHPStan, una tercera base que mantener limpia al ritmo de otros; ese día llevaba tres
+semanas de retraso respecto a Alpine. PHPStan corre ahora desde su phar publicado,
+fijado por SHA-256 y comprobado en cada ejecución, dentro de la imagen PHP de arriba
+—la que ya se analiza.

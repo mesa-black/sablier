@@ -19,8 +19,7 @@
 # Each digest points at the multi-architecture manifest, so `--platform` still
 # picks the right one. `make images` prints what the tags resolve to today, for
 # when updating them is a decision somebody makes on purpose.
-PHP_IMAGE ?= php:8.5-cli-alpine@sha256:1b413e16d0cb7eeba41057586d782e662f99079f2f260e368b0d64169e966404
-PHPSTAN_IMAGE ?= ghcr.io/phpstan/phpstan:2-php8.5@sha256:4c7f6d365cb486abf5036a3fad0dcb5dc0f1c0551b839e86167a9425f3c9a4aa
+PHP_IMAGE ?= php:8.5-cli-alpine@sha256:1b48ad5ea01c402dc18f76243b8ff161212da7f344c4ebedef710a7d07961a13
 TRIVY_IMAGE ?= aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 .PHONY: help test scan judge demo probe phpstan cve advisories declare serve worksheet import examples release images
 
@@ -30,9 +29,30 @@ help: ## Show this help
 test: ## Check that the risk model still discriminates
 	@./tests/run.sh
 
+# PHPStan runs as its release phar inside the PHP image above, not from an
+# image of its own. Its image was a third base to keep clean, rebuilt on
+# upstream's schedule rather than ours: on 2026-12-20 it was three weeks behind
+# Alpine and carried 26 high or critical findings that no PHP code reaches. The
+# phar is pinned by SHA-256, checked on every run and not only on download,
+# because a cached file is bytes like any other.
+PHPSTAN_VERSION ?= 2.4.0
+PHPSTAN_SHA256 ?= 1c11abdb3f030d51decea6c533be6d1f7145c672a06bb1213e466857c2a57b76
+PHPSTAN_PHAR := $(HOME)/.cache/sablier/phpstan-$(PHPSTAN_VERSION).phar
+
 phpstan: ## Static analysis at level max (runs in a container: this project has no vendor)
-	@docker run --rm --volume "$(CURDIR)":/app --workdir /app \
-		$(PHPSTAN_IMAGE) analyse --no-progress
+	@set -e; phar="$(PHPSTAN_PHAR)"; \
+	if [ ! -f "$$phar" ]; then \
+		mkdir -p "$${phar%/*}"; \
+		curl -fsSL -o "$$phar.part" "https://github.com/phpstan/phpstan/releases/download/$(PHPSTAN_VERSION)/phpstan.phar"; \
+		mv "$$phar.part" "$$phar"; \
+	fi; \
+	sum=$$(openssl dgst -sha256 -r "$$phar" | cut -d' ' -f1); \
+	if [ "$$sum" != "$(PHPSTAN_SHA256)" ]; then \
+		printf '✗ phpstan.phar %s: sha256 %s, expected %s\n' "$(PHPSTAN_VERSION)" "$$sum" "$(PHPSTAN_SHA256)"; \
+		rm -f "$$phar"; exit 1; \
+	fi; \
+	docker run --rm --volume "$(CURDIR)":/app --volume "$$phar":/phpstan.phar:ro --workdir /app \
+		$(PHP_IMAGE) php -d memory_limit=1G /phpstan.phar analyse --no-progress
 
 # Both architectures, because the claim has to hold for the machine the reader
 # runs rather than the one we wrote it on: a multi-arch tag is several images,
@@ -47,7 +67,7 @@ PLATFORMS ?= linux/amd64 linux/arm64
 IGNORE_FILE := $(wildcard .trivyignore.yaml)
 
 cve: ## Prove the containers we ask you to run carry no known high or critical CVE
-	@set -e; for image in $(PHP_IMAGE) $(PHPSTAN_IMAGE) $(TRIVY_IMAGE); do \
+	@set -e; for image in $(PHP_IMAGE) $(TRIVY_IMAGE); do \
 		for platform in $(PLATFORMS); do \
 			printf '\n  %s (%s)\n' "$$image" "$$platform"; \
 			docker run --rm --volume "$(HOME)/.cache/trivy":/root/.cache \
@@ -167,7 +187,7 @@ release: ## Build the release archive for the current version, reproducibly
 		| openssl dgst -sha256 -r | awk '{printf "  sha256  %s  (the tar, which reproduces anywhere)\n", $$1}'
 
 images: ## What the pinned tags resolve to today, to update a digest on purpose
-	@for image in $(PHP_IMAGE) $(PHPSTAN_IMAGE) $(TRIVY_IMAGE); do \
+	@for image in $(PHP_IMAGE) $(TRIVY_IMAGE); do \
 		tag=$${image%%@*}; \
 		pinned=$${image##*@}; \
 		now=$$(docker buildx imagetools inspect "$$tag" --format '{{.Manifest.Digest}}' 2>/dev/null); \
@@ -176,4 +196,10 @@ images: ## What the pinned tags resolve to today, to update a digest on purpose
 		else \
 			printf '  ≠ %s\n    pinned %s\n    today  %s\n' "$$tag" "$$pinned" "$${now:-unavailable}"; \
 		fi; \
-	done
+	done; \
+	latest=$$(curl -fsI https://github.com/phpstan/phpstan/releases/latest 2>/dev/null | sed -n 's#^[Ll]ocation: .*/tag/\([^[:space:]]*\).*#\1#p'); \
+	if [ "$$latest" = "$(PHPSTAN_VERSION)" ]; then \
+		printf '  = phpstan.phar %s\n' "$(PHPSTAN_VERSION)"; \
+	else \
+		printf '  ≠ phpstan.phar pinned %s, latest %s\n' "$(PHPSTAN_VERSION)" "$${latest:-unavailable}"; \
+	fi

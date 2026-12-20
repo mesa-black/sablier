@@ -113,18 +113,17 @@ fichiers que vous avez demandés par leur chemin. Un outil qui laisse une page n
 demandée à la racine du dépôt de quelqu'un à chaque construction laisse de l'état
 derrière lui.
 
-## Les trois conteneurs, et ce qui est affirmé à leur sujet
+## Les deux conteneurs, et ce qui est affirmé à leur sujet
 
 Un outil qui lit où sont vos clés n'a pas à vous dire de lancer des images qu'il n'a pas
-regardées. Trois sont nommées dans ce dépôt — `php:8.5-cli-alpine` pour les machines
-sans PHP, `ghcr.io/phpstan/phpstan` pour l'analyse statique, et le scanner lui-même — et
-une commande les revérifie toutes les trois :
+regardées. Deux sont nommées dans ce dépôt — `php:8.5-cli-alpine` pour les machines
+sans PHP, et le scanner lui-même — et une commande les revérifie toutes les deux :
 
 ```bash
 make cve
 ```
 
-Chacune des trois est épinglée **par empreinte**, pas seulement par étiquette.
+Chacune est épinglée **par empreinte**, pas seulement par étiquette.
 Une étiquette est un nom, et un nom peut être redirigé ; `make cve` prouve
 quelque chose sur des octets, et cette preuve ne vaudrait rien si les octets
 pouvaient changer sous le nom à propos duquel elle a été faite. `make images`
@@ -168,4 +167,8 @@ est à une commande, et la contradiction aussi.
 
 L'analyse statique tourne au **niveau max** (`make phpstan`), dans un conteneur pour la
 même raison : ce projet ne livre aucun répertoire `vendor/`, et un outil de qualité
-n'est pas une raison d'en commencer un.
+n'est pas une raison d'en commencer un. Jusqu'au 2026-12-20, ce conteneur était
+l'image de PHPStan, une troisième base à tenir propre au rythme d'un autre ; ce
+jour-là, elle avait trois semaines de retard sur Alpine. PHPStan tourne désormais
+depuis son phar de publication, épinglé par SHA-256 et vérifié à chaque exécution,
+dans l'image PHP ci-dessus — celle qui est déjà analysée.

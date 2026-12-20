@@ -1228,12 +1228,17 @@ if [ "$launcher" != "$makefile" ]; then
 	echo "✗ images: launcher '$launcher' and Makefile '$makefile' disagree"
 	exit 1
 fi
-for pinned in $(sed -n 's/^\(PHP\|PHPSTAN\|TRIVY\)_IMAGE ?= //p' Makefile); do
+for pinned in $(sed -n 's/^\(PHP\|TRIVY\)_IMAGE ?= //p' Makefile); do
 	case "$pinned" in
 		*@sha256:*) ;;
 		*) echo "✗ images: $pinned is a tag and not a digest"; exit 1 ;;
 	esac
 done
+case "$(sed -n 's/^PHPSTAN_SHA256 ?= //p' Makefile)" in
+	*[!0-9a-f]*|'') echo "✗ images: phpstan.phar is not pinned by a SHA-256"; exit 1 ;;
+	????????????????????????????????????????????????????????????????) ;;
+	*) echo "✗ images: phpstan.phar's pin is not a SHA-256"; exit 1 ;;
+esac
 printf '  ✓ %-24s %-10s %s\n' "images" "by digest" "launcher and Makefile pin the same bytes"
 
 # --- the questions that can change something, first ---------------------------

@@ -8,172 +8,118 @@
 #
 # One limitation, stated because it matters: Trivy applies an ignored id to
 # every image scanned, not to the one named below. So an entry here has to be
-# justified for all three, and narrow enough in time that the question comes
+# justified for both, and narrow enough in time that the question comes
 # back quickly.
 vulnerabilities:
-  - id: CVE-2026-140044
+  - id: CVE-2026-124747
     statement: >-
-      Information disclosure through the document root of an unconfigured BusyBox HTTP daemon (busybox, ssl_client 1.37.0-r31). In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-124709
+      Heap overflow in BusyBox wget when resuming an FTP download (busybox,
+      ssl_client). In php:8.5-cli-alpine (sha256:1b48ad5e…, rebuilt
+      2026-12-19, the newest) on both architectures, and in
+      aquasec/trivy:0.77.0 (sha256:6c905f47…, the newest Trivy): Alpine has
+      the fix, neither image has been rebuilt with it. Nothing calls wget in
+      either container: the PHP image runs `php` over the project, Trivy
+      fetches with its own Go client, and no FTP is involved anywhere. The
+      entry goes as soon as both images ship busybox 1.38.0-r12 / 1.37.0-r35.
+    expired_at: 2027-01-06
+  - id: CVE-2026-38754
     statement: >-
-      Denial of service through a memory leak in OpenSSL QUIC stream handling (libcrypto3, libssl3, openssl 3.5.9-r1). In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-11979
+      Denial of service through a heap overflow in the BusyBox ash shell's
+      word splitting (busybox 1.37.0-r32). In aquasec/trivy:0.77.0
+      (sha256:6c905f47…, the newest Trivy) only, on both architectures. The
+      container's entrypoint is the trivy binary: no shell runs in it, let
+      alone over input from outside. The entry goes with the next Trivy image.
+    expired_at: 2027-01-06
+  - id: CVE-2026-119586
     statement: >-
-      Code execution in libxml2 2.13.9-r2. In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-86138
-    statement: >-
-      Code execution in libxml2 2.13.9-r2. In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-86139
-    statement: >-
-      Integer overflow in xmlURIEscape, libxml2 2.13.9-r2. In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-86140
-    statement: >-
-      Code execution in libxml2 2.13.9-r2. In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-86142
-    statement: >-
-      Heap buffer overflow in libxml2 2.13.9-r2. In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-86143
-    statement: >-
-      Data integrity issue in libxml2 2.13.9-r2. In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-86144
-    statement: >-
-      Information disclosure, SSRF or denial of service in libxml2 2.13.9-r2. In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-119373
-    statement: >-
-      Denial of service through a heap overflow in SQLite FTS5 (sqlite-libs 3.53.4-r0). In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-119374
-    statement: >-
-      Code execution through a corrupted SQLite FTS5 index (sqlite-libs 3.53.4-r0). In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
-  - id: CVE-2026-119379
-    statement: >-
-      Code execution through crafted SQLite session changesets (sqlite-libs 3.53.4-r0). In ghcr.io/phpstan/phpstan:2-php8.5 (sha256:4c7f6d36…), the newest
-      PHPStan image, on both architectures: its Alpine base has not been
-      rebuilt with the fixes (checked 2026-12-09; 2.4.0-php8.5 is the newest
-      tag). The PHP image we ask users to run (php:8.5-cli-alpine,
-      sha256:1b413e16…) carries none of them, nor does Trivy 0.77.0. The
-      PHPStan image only runs `phpstan analyse` over this repository's own
-      PHP, in CI and on the maintainer's machine: no BusyBox httpd, no QUIC,
-      no XML (the configuration is NEON), no SQLite. That is how we call it,
-      not a tripwire result. The entry goes as soon as a PHPStan image ships
-      the fixed packages.
-    expired_at: 2026-12-23
+      Command injection in the SQLite command-line shell's `.recover`
+      (sqlite-libs 3.54.1-r0). In php:8.5-cli-alpine (sha256:1b48ad5e…,
+      rebuilt 2026-12-19, the newest), arm64 only. The flaw is in the
+      `sqlite3` shell, and the image ships the library alone: there is no
+      sqlite3 binary in it (checked on both architectures), and Sablier opens
+      no SQLite database. The entry goes when the arm64 image ships 3.54.1-r1.
+    expired_at: 2027-01-06
   - id: CVE-2026-107494
     statement: >-
       Denial of service through unbounded QUIC frame queueing in OpenSSL
-      (libcrypto3, libssl3, openssl 3.5.9). In aquasec/trivy:0.77.0
-      (sha256:6c905f47…), the newest Trivy, and in the PHPStan image above,
-      on both architectures; the PHP image we ask users to run carries the
-      fixed 3.5.10. Neither Trivy nor PHPStan speaks QUIC: Trivy fetches its
-      database and the images over HTTPS on TCP, PHPStan opens no connection
-      at all. The entry goes as soon as both images ship OpenSSL 3.5.10.
-    expired_at: 2026-12-23
+      (libcrypto3, libssl3 3.5.9-r2). In aquasec/trivy:0.77.0
+      (sha256:6c905f47…, the newest Trivy), on both architectures; the PHP
+      image carries the fix. Trivy does not speak QUIC: it fetches its
+      database and the images over HTTPS on TCP, with Go's own TLS, not
+      OpenSSL. The entry goes as soon as the Trivy image ships OpenSSL 3.5.10.
+    expired_at: 2027-01-06
+  - id: CVE-2026-97044
+    statement: >-
+      Excessive CPU while converting a long, invalid Unicode hostname to ASCII
+      (net/http, x/net idna). In the Trivy binary itself, Go 1.27.4 and x/net
+      0.62.0, on both architectures; the fix is Go 1.27.5, which no Trivy
+      release ships yet. Trivy runs here as a client and never as a server:
+      `trivy image` in `make cve`, `trivy fs` over a read-only project in
+      `sablier advisories`, fetching its database and the images over HTTPS,
+      with no proxy. The hostnames it resolves are the registries named in our
+      pins and its own database mirrors, none of them Unicode. The entry goes
+      with the first Trivy built on Go 1.27.5.
+    expired_at: 2027-01-06
+  - id: CVE-2026-97047
+    statement: >-
+      Excessive consumption when a backend returns very many trailers to
+      httputil.ReverseProxy (stdlib, x/net). In the Trivy binary itself, Go
+      1.27.4 and x/net 0.62.0, on both architectures; the fix is Go 1.27.5,
+      which no Trivy release ships yet. Trivy runs here as a client and never
+      as a server: `trivy image` in `make cve`, `trivy fs` over a read-only
+      project in `sablier advisories`, fetching its database and the images
+      over HTTPS, with no proxy. It runs no reverse proxy. The entry goes with
+      the first Trivy built on Go 1.27.5.
+    expired_at: 2027-01-06
+  - id: CVE-2026-97048
+    statement: >-
+      Excessive allocations parsing crafted RFC 2231 Content-Type or
+      Content-Disposition parameters in server-side form parsing, ReverseProxy
+      and mime/multipart. In the Trivy binary itself, Go 1.27.4 and x/net
+      0.62.0, on both architectures; the fix is Go 1.27.5, which no Trivy
+      release ships yet. Trivy runs here as a client and never as a server:
+      `trivy image` in `make cve`, `trivy fs` over a read-only project in
+      `sablier advisories`, fetching its database and the images over HTTPS,
+      with no proxy. It parses no incoming request and no multipart body. The
+      entry goes with the first Trivy built on Go 1.27.5.
+    expired_at: 2027-01-06
+  - id: CVE-2026-97049
+    statement: >-
+      A long Content-Disposition header held in memory beyond the multipart
+      parsing limits (mime/multipart). In the Trivy binary itself, Go 1.27.4
+      and x/net 0.62.0, on both architectures; the fix is Go 1.27.5, which no
+      Trivy release ships yet. Trivy runs here as a client and never as a
+      server: `trivy image` in `make cve`, `trivy fs` over a read-only project
+      in `sablier advisories`, fetching its database and the images over
+      HTTPS, with no proxy. It reads no multipart body. The entry goes with
+      the first Trivy built on Go 1.27.5.
+    expired_at: 2027-01-06
+  - id: CVE-2026-97050
+    statement: >-
+      CPU and memory disproportionate to the input when encoding/json reports
+      errors with its legacy semantics. In the Trivy binary itself, Go 1.27.4
+      and x/net 0.62.0, on both architectures; the fix is Go 1.27.5, which no
+      Trivy release ships yet. Trivy runs here as a client and never as a
+      server: `trivy image` in `make cve`, `trivy fs` over a read-only project
+      in `sablier advisories`, fetching its database and the images over
+      HTTPS, with no proxy. It does decode JSON: its database metadata,
+      registry manifests, and the lock files of the project it scans. The
+      worst case is therefore real but bounded: a crafted lock file in a
+      repository you point it at, or a hostile registry, makes the scan slow
+      or run out of memory. It runs in a throwaway container, and a scan that
+      dies makes `sablier advisories` and `make cve` fail; it cannot make them
+      pass. The entry goes with the first Trivy built on Go 1.27.5.
+    expired_at: 2027-01-06
+  - id: CVE-2026-97053
+    statement: >-
+      An https:// proxy could read HTTPS requests from a net/http client that
+      also sent plain HTTP through it (connection pool mix-up). In the Trivy
+      binary itself, Go 1.27.4 and x/net 0.62.0, on both architectures; the
+      fix is Go 1.27.5, which no Trivy release ships yet. Trivy runs here as a
+      client and never as a server: `trivy image` in `make cve`, `trivy fs`
+      over a read-only project in `sablier advisories`, fetching its database
+      and the images over HTTPS, with no proxy. No proxy is configured in
+      either use, and every request it makes is HTTPS. If your site sets
+      HTTPS_PROXY to an https:// proxy, read this one twice. The entry goes
+      with the first Trivy built on Go 1.27.5.
+    expired_at: 2027-01-06

@@ -110,19 +110,18 @@ it answers in the exit code and writes only the files you asked for by path. A
 tool that leaves an unrequested page at the root of somebody's repository on
 every build is leaving state behind.
 
-## The three containers, and what is claimed about them
+## The two containers, and what is claimed about them
 
 A tool that reads where your keys are has no business telling you to run
-images it has not looked at. Three are named in this repository —
-`php:8.5-cli-alpine` for machines without PHP, `ghcr.io/phpstan/phpstan` for
-the static analysis, and the scanner itself — and one command re-checks all
-three:
+images it has not looked at. Two are named in this repository —
+`php:8.5-cli-alpine` for machines without PHP, and the scanner itself — and one
+command re-checks both:
 
 ```bash
 make cve
 ```
 
-Each of the three is pinned **by digest**, not only by tag. A tag is a name and a
+Each of them is pinned **by digest**, not only by tag. A tag is a name and a
 name can be re-pointed; `make cve` proves something about bytes, so it would be
 worth nothing if the bytes could change under the name the proof was made about.
 `make images` prints what those tags resolve to today, so moving a pin is a
@@ -164,4 +163,7 @@ command away, and so is a contradiction.
 
 Static analysis runs at **level max** (`make phpstan`), in a container for the
 same reason: this project ships no `vendor/` directory, and a QA tool is not a
-reason to start one.
+reason to start one. Until 2026-12-20 that container was PHPStan's own image, a
+third base to keep clean on somebody else's schedule; it was three weeks behind
+Alpine that day. PHPStan now runs as its release phar, pinned by SHA-256 and
+checked on every run, inside the PHP image above — the one already scanned.

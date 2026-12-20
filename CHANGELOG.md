@@ -4,6 +4,21 @@ A tool that demands dated decisions of its users owes them one of its own.
 Each entry says what changed and, where it matters, why — the reasoning is in
 the commit messages, and this page is the map.
 
+## Unreleased
+
+- PHPStan runs as its release phar (2.4.0, pinned by SHA-256 and checked on
+  every run) inside the PHP image, instead of from its own image. That image
+  was three weeks behind Alpine on 2026-12-20, with 26 high or critical
+  findings; it was a third base to keep clean on somebody else's schedule.
+  `make cve` now scans the two images users are asked to run.
+- The PHP image is pinned to its 19 December rebuild.
+- The thirteen exceptions of 23 December are gone with the PHPStan image.
+  Ten new ones, dated to 6 January, cover what no rebuild has fixed yet:
+  BusyBox and OpenSSL in the Trivy image, BusyBox wget in both, the SQLite
+  shell on arm64 PHP (the image has no shell), and Go 1.27.4 in the Trivy
+  binary. Each says why it does not reach the way Sablier runs them; one,
+  encoding/json, says where it does.
+
 ## v0.21.0 — 2026-12-15
 
 The declaration a site publishes, in the format of an Internet-Draft.
