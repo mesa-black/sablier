@@ -15,7 +15,11 @@ use Sablier\SourceFile;
  *
  * WebCrypto names its algorithms as strings — `{ name: 'AES-GCM' }`,
  * `importKey('raw', k, 'PBKDF2', …)`, `digest('SHA-256', …)` — so a quoted
- * name is a use. Hash names are only counted where they are the thing being
+ * name is a use, but only where WebCrypto reads it: after `name:`, or inside
+ * a call of crypto.subtle on the same line. The same strings are everywhere
+ * in data — `"group": "X25519"` in a TLS measurement, a list of curves to
+ * label a chart — and the Observatoire's six data files gave 975 findings
+ * that way, none of them cryptography. Hash names are only counted where they are the thing being
  * computed (digest(), node's createHash): elsewhere `hash: 'SHA-256'` is a
  * parameter of PBKDF2, HMAC or a signature, already reported as that.
  *
@@ -29,6 +33,12 @@ final class JavaScriptDetector extends PatternDetector
 
     /** A quoted name, with the quote it opened with. */
     private const string Q = '([\'"`])';
+
+    /**
+     * Where WebCrypto reads a name: an algorithm object's `name:`, or an
+     * argument of a crypto.subtle method on the same line.
+     */
+    private const string WEBCRYPTO = '(?:\\bname\\s*:\\s*|\\b(?:importKey|generateKey|deriveKey|deriveBits|wrapKey|unwrapKey|encrypt|decrypt|sign|verify)\\s*\\([^\\n]{0,200}?)';
 
     public function supports(SourceFile $file): bool
     {
@@ -50,18 +60,19 @@ final class JavaScriptDetector extends PatternDetector
     protected function rules(): array
     {
         $q = self::Q;
+        $w = self::WEBCRYPTO;
 
         return [
             // ---- WebCrypto: the names of crypto.subtle
-            ["/{$q}AES-(?:GCM|CBC|CTR|KW)\\1/", null, Catalogue::PURPOSE_CONFIDENTIALITY, 'detail.js_aes'],
-            ["/{$q}PBKDF2\\1/", 'pbkdf2', Catalogue::PURPOSE_INTEGRITY, ''],
-            ["/{$q}RSA-OAEP\\1/", 'rsa', Catalogue::PURPOSE_CONFIDENTIALITY, ''],
-            ["/{$q}(?:RSA-PSS|RSASSA-PKCS1-v1_5)\\1/", 'rsa-sign', Catalogue::PURPOSE_AUTHENTICITY, ''],
-            ["/{$q}ECDSA\\1/", 'ecdsa', Catalogue::PURPOSE_AUTHENTICITY, ''],
-            ["/{$q}(?:ECDH|X25519)\\1/", 'ecdh', Catalogue::PURPOSE_CONFIDENTIALITY, ''],
-            ["/{$q}Ed25519\\1/", 'ed25519', Catalogue::PURPOSE_AUTHENTICITY, ''],
+            ["/{$w}{$q}AES-(?:GCM|CBC|CTR|KW)\\1/", null, Catalogue::PURPOSE_CONFIDENTIALITY, 'detail.js_aes'],
+            ["/{$w}{$q}PBKDF2\\1/", 'pbkdf2', Catalogue::PURPOSE_INTEGRITY, ''],
+            ["/{$w}{$q}RSA-OAEP\\1/", 'rsa', Catalogue::PURPOSE_CONFIDENTIALITY, ''],
+            ["/{$w}{$q}(?:RSA-PSS|RSASSA-PKCS1-v1_5)\\1/", 'rsa-sign', Catalogue::PURPOSE_AUTHENTICITY, ''],
+            ["/{$w}{$q}ECDSA\\1/", 'ecdsa', Catalogue::PURPOSE_AUTHENTICITY, ''],
+            ["/{$w}{$q}(?:ECDH|X25519)\\1/", 'ecdh', Catalogue::PURPOSE_CONFIDENTIALITY, ''],
+            ["/{$w}{$q}Ed25519\\1/", 'ed25519', Catalogue::PURPOSE_AUTHENTICITY, ''],
             // HMAC names its digest beside it: { name: 'HMAC', hash: 'SHA-1' }.
-            ["/{$q}HMAC\\1[^\\n]{0,80}?hash\\s*:\\s*(?:\\{\\s*name\\s*:\\s*)?['\"`]SHA-(1|256|384|512)['\"`]/", 'hmac-webcrypto', Catalogue::PURPOSE_INTEGRITY, ''],
+            ["/{$w}{$q}HMAC\\1[^\\n]{0,80}?hash\\s*:\\s*(?:\\{\\s*name\\s*:\\s*)?['\"`]SHA-(1|256|384|512)['\"`]/", 'hmac-webcrypto', Catalogue::PURPOSE_INTEGRITY, ''],
             ["/\\bdigest\\(\\s*{$q}SHA-1\\1/", 'sha1', Catalogue::PURPOSE_INTEGRITY, ''],
             ["/\\bdigest\\(\\s*{$q}SHA-256\\1/", 'sha256', Catalogue::PURPOSE_INTEGRITY, ''],
             ["/\\bdigest\\(\\s*{$q}SHA-(?:384|512)\\1/", 'sha512', Catalogue::PURPOSE_INTEGRITY, ''],
