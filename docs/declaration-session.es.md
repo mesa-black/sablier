@@ -127,7 +127,7 @@ cifrado y la persona abre un enlace:
 # en su máquina: el servidor se queda en el bucle local, el túnel lo transporta
 sablier serve /ruta/del/proyecto --expose --public=https://audit.ejemplo.org
 
-# y luego un túnel hacia un host que usted controle, que proxifica ese nombre
+# y luego un túnel hacia un host que usted controle, que hace de proxy para ese nombre
 ssh -N -R 8765:127.0.0.1:8765 usted@su-servidor
 ```
 

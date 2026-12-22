@@ -34,8 +34,8 @@ desplegable bajo el botón, seleccionable con un clic.
 ## El tercer factor, contado y no estimado
 
 El riesgo cuántico de la hoja de ruta europea se apoya en tres cosas: la debilidad
-de la criptografía, el impacto de una ruptura, y *"the estimated time and effort
-required to migrate"*. Esta herramienta medía las dos primeras y no decía nada de
+de la criptografía, el impacto de una ruptura, y *«the estimated time and effort
+required to migrate»*. Esta herramienta medía las dos primeras y no decía nada de
 la tercera — la única con la que un equipo planifica de verdad, y la que cada
 proveedor responde con una cifra que nadie puede comprobar.
 
@@ -43,8 +43,8 @@ El informe cuenta ahora lo que hay que cambiar, por algoritmo: llamadas, archivo
 dominios, cuántas entradas están declaradas en lugar de observadas en una llamada,
 y cuántas nombran el algoritmo en una variable o una configuración en vez de en la
 llamada misma. Ese último recuento es la definición que la hoja de ruta da de la
-agilidad criptográfica — *"a modular way that enables replacing the cryptographic
-components"* — observada en lugar de afirmada, y señala las llamadas más baratas
+agilidad criptográfica — *«a modular way that enables replacing the cryptographic
+components»* — observada en lugar de afirmada, y señala las llamadas más baratas
 de cambiar.
 
 Cada cifra está ya en el inventario; ninguna es una inferencia. Dos entradas del
@@ -91,7 +91,7 @@ línea a la que se refería cambia materialmente. Es lo deseado: el código se m
 decisión merece una segunda mirada.
 
 **La herramienta se equivoca.** Eso es una regla que corregir, y su sitio está aquí.
-Cada hallazgo lleva un enlace que abre un informe pre-rellenado — el enlace abre su
+Cada hallazgo lleva un enlace que abre un aviso precargado — el enlace abre su
 navegador en un formulario que usted mismo completa; el archivo sigue sin enviar nada.
 
 ## La fecha, no la barra

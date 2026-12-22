@@ -74,7 +74,7 @@ lo mismo; dos renderizados en dos idiomas dan la misma huella.
 archivo que imprime su propia firma tendría que contenerla antes de calcularla—, así que
 hasta la 0.13.1 un informe publicado y editado a mano seguía verificándose. Ahora cada
 página se firma además tal como es, una vez escrita: `report.html.page.sig` junto a
-`report.html`, y lo mismo para el documento de auditoría, el documento post-brecha y los
+`report.html`, y lo mismo para el documento de auditoría, el documento posfuga y los
 PDF cuando se piden. Lo que se firma es el SHA-256 del archivo exacto —una huella que
 cambia por completo en cuanto cambia un solo carácter—, con la misma clave y los mismos
 dos esquemas, y la firma nombra la huella de los hallazgos que la página muestra. Al ser

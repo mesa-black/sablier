@@ -64,8 +64,8 @@ conforme este año y ya no el siguiente.
 
 La fórmula es la **desigualdad de Mosca** (2015), simplificada: el marco es estándar
 y tiene nombre, y otras herramientas lo implementan.
-[`docs/scoping.md`](docs/scoping.md) las cita honestamente y dice qué queda de
-nuestro — sobre todo un conjunto de negativas, y una sonda que lee lo que un
+[`docs/scoping.md`](docs/scoping.md) las cita honestamente y dice qué nos queda como
+propio — sobre todo un conjunto de negativas, y una sonda que lee lo que un
 servidor negocia realmente en lugar de lo que un archivo afirma.
 
 Estado: **prototipo**.
@@ -136,7 +136,7 @@ El README se detiene aquí a propósito. Todo lo que sigue es una página por te
 | [`docs/design.es.md`](docs/design.es.md) | Cómo está montado, y qué se niega a hacer |
 | [`docs/how-it-works.md`](docs/how-it-works.md) | Cómo funciona, en tres esquemas |
 | [`docs/airgap.md`](docs/airgap.md) | La postura de red cerrada, en detalle |
-| [`docs/scoping.md`](docs/scoping.md) | Estudio de alcance: las otras herramientas, y qué queda de nuestro |
+| [`docs/scoping.md`](docs/scoping.md) | Estudio de alcance: las otras herramientas, y qué nos queda como propio |
 | [`docs/false-positives.md`](docs/false-positives.md) | Falsos positivos: cómo se impugna uno, y qué pasa después |
 | [`docs/declaration-session.es.md`](docs/declaration-session.es.md) | Llevar la entrevista de declaración con alguien |
 
@@ -148,7 +148,7 @@ Primer análisis sobre un proyecto real (Show me the REX, ~1.900 archivos): 17 h
 1. El cifrado de las copias de seguridad, la operación más sensible del proyecto, **no
    está en el repositorio**: vive en un script en el servidor. El análisis estático por
    sí solo nunca verá lo que más importa, a menos que usted lo declare.
-2. La primera versión reportaba un `md5()` en una prueba y una dependencia TOTP —cuyo
+2. La primera versión señalaba un `md5()` en una prueba y una dependencia TOTP —cuyo
    SHA-1 impone la especificación— como roturas. Dos falsos positivos sobre quince
    hallazgos bastan para perder al lector. De ahí la separación entre *inventario* y
    *uso*, y el código de prueba archivado como fuera de tema.

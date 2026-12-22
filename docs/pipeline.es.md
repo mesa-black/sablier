@@ -42,7 +42,7 @@ sablier scan . --baseline=.sablier/baseline.json --out=informe.html
 Tres cosas detienen la construcción, y son las tres que requieren un humano: un
 hallazgo **nuevo**, un veredicto **empeorado** —una aceptación vencida aparece aquí— y
 un **hallazgo rojo sobre el que nadie ha decidido**. Los hallazgos desaparecidos se
-imprimen y no detienen nada; son la razón para refrescar la referencia.
+imprimen y no detienen nada; son la razón para actualizar la referencia.
 
 | Código | Significado |
 |---|---|
@@ -56,7 +56,7 @@ deteniendo la construcción, en cada ejecución, hasta que alguien lo corrija o 
 referencia que silencia lo que registra es la manera en que estas herramientas se vacían
 solas en seis meses, y las fechas de esta vuelven por sí mismas.
 
-Refrescar la referencia es por tanto un commit deliberado, revisado como cualquier
+Actualizar la referencia es por tanto un commit deliberado, revisado como cualquier
 otro. Una cadena que la regenera tras cada fallo no registra nada.
 
 ```yaml
@@ -153,7 +153,7 @@ conocida, según la base de Trivy en el momento del análisis*. No se afirma nad
 desconocidas, ni sobre los hallazgos bajos y medios, visibles en la misma salida.
 
 La imagen Alpine no es un gusto. Cuando se tomó la decisión, el 2026-10-01, Trivy
-reportaba **162 vulnerabilidades altas o críticas en `php:8.4-cli`** —46 de ellas con
+señalaba **162 vulnerabilidades altas o críticas en `php:8.4-cli`** —46 de ellas con
 corrección disponible— y **ninguna** en `php:8.4-cli-alpine`. Esa cifra es una medida
 pasada, conservada porque es la razón; el lanzador ha pasado después a
 `php:8.5-cli-alpine`. Las versiones fijadas en el `Makefile` son las que usan

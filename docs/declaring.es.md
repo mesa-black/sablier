@@ -144,12 +144,12 @@ del Grupo de Cooperación NIS (23 de junio de 2025) no fija una fecha para todos
 Clasifica cada caso de uso por la confidencialidad que debe, y da a cada clase su
 propio final:
 
-> « this document considers a use case as **high-risk if compromising
-> confidentiality after 10 years or more would still cause significant damage** »
+> «this document considers a use case as **high-risk if compromising
+> confidentiality after 10 years or more would still cause significant damage**»
 >
-> « For high-risk use cases, quantum-vulnerable public-key mechanisms **shall not
+> «For high-risk use cases, quantum-vulnerable public-key mechanisms **shall not
 > be used stand-alone after the end of 2030**, analogously **after the end of 2035
-> for medium-risk** »
+> for medium-risk**»
 
 Esa clasificación funciona con la única entrada que esta herramienta pide y que
 nadie más recoge. Bajo `eu`, el plazo se lee por dominio: diez años o más de
@@ -183,7 +183,7 @@ propone `protectionPeriod` en `relatedCryptoMaterialProperties`, con claves
 
 Mientras tanto, nuestro CBOM lleva la misma forma bajo su propio espacio de
 nombres, para que un consumidor que implemente el campo real la traslade
-mecánicamente en lugar de analizar nuestro entero:
+mecánicamente en lugar de analizar el nuestro entero:
 
 ```json
 { "name": "sablier:protectionPeriod.confidentiality", "value": "P10Y" }
@@ -316,12 +316,12 @@ vuelve al camino.
 
 Dos preguntas también se fueron. La criptografía hallada en un lugar está ahora
 detrás de un pliegue, con los nombres de archivo: cierto, y sin utilidad para
-quien responde sobre datos. Y **no se pregunta qué régimen regulatorio aplica**
+quien responde sobre datos. Y **no se pregunta qué régimen regulatorio se aplica**
 — nadie fuera del campo elige entre NIST IR 8547, CNSA 2.0 y una posición de la
 ANSSI, y la pregunta imprimía cinco líneas de siglas, y luego plazos de 2030 y
 2035 bajo un año que la persona acababa de dar como 2029. Es del auditor
 fijarlo, en la declaración, donde es revisable; la importación lo dice cuando se
 queda en el valor por omisión.
 
-Lo que sobrevive es lo único de lo que la persona enfrente es la autoridad: de
+Lo que sobrevive es lo único de lo que la persona de enfrente es la autoridad: de
 qué datos se trata, en sus palabras, y qué costaría si salieran.

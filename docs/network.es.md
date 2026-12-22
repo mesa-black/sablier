@@ -22,7 +22,7 @@ quiere uno, están en [airgap.md](airgap.md) (en inglés).
 | `--anchor`, `anchor <archivo>` | los calendarios OpenTimestamps | un hash del resumen y un nonce aleatorio |
 | `verify`, `anchor` sobre una prueba | calendarios, exploradores de bloques o su propio nodo | un compromiso, una altura de bloque |
 | `advisories` | Docker Hub, los registros de la base de Trivy, Maven Central | una imagen, descargas de la base, las llamadas propias de Trivy |
-| `check-declaration <host>` | el host que usted nombró, su resolutor DNS | dos peticiones HTTPS para su declaración, una pregunta TXT |
+| `check-declaration <host>` | el host que usted nombró, su resolvedor DNS | dos peticiones HTTPS para su declaración, una pregunta TXT |
 | `serve` | nadie | escucha; no llama |
 
 Sablier en sí no tiene telemetría, ni comprobación de actualizaciones, ni envío de

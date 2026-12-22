@@ -21,7 +21,7 @@ La declaración excluye cuatro rutas, y el lector merece la razón de cada una:
 
 Analizado quitando esa lista, el repositorio produce 47 hallazgos en lugar de nueve
 y **ninguno es rojo**: doce cadenas de patrones en los detectores, veintitrés en los
-ficheros de prueba, y el resto ya reportado. La lista no oculta nada; pasó de ocho
+archivos de prueba, y el resto ya señalado. La lista no oculta nada; pasó de ocho
 entradas a cuatro el día en que se comprobó, porque cuatro de ellas excluían archivos
 que no contenían nada.
 
@@ -34,7 +34,7 @@ herramienta funcionando, y no fue una manera cómoda de enterarse.
 
 Medido, no afirmado: **31 repositorios PHP públicos, 959 hallazgos, 21 rojos, 3 de
 ellos equivocados — 14 %.** Antes de esta medición era el 92 %, y los nueve rojos de
-cada diez que estaban mal se debían al mismo puñado de errores: `mcrypt_*` reportado
+cada diez que estaban mal se debían al mismo puñado de errores: `mcrypt_*` señalado
 como DES, códigos de hash de objetos y nombres de cerrojos leídos como controles de
 seguridad, HMAC-MD5 declarado roto, una llamada encontrada dentro de un comentario.
 
@@ -44,7 +44,7 @@ correcciones, el juicio sobre cada rojo restante y los repositorios para reprodu
 hasta que las reglas se hicieron generales en lugar de particulares.
 
 Quedan tres falsos positivos, documentados en lugar de ocultados. La cobertura no se
-movió: cada hallazgo real del primer corpus se sigue reportando.
+movió: cada hallazgo real del primer corpus se sigue señalando.
 
 ## Los servicios gestionados, hasta donde un archivo puede decirlo
 
@@ -166,7 +166,7 @@ prueba falla si alguna vez se vuelve a leer como tal.
 
 **`HS256` y `RS256` no son lo mismo**, y un informe que imprime el nombre JOSE y
 se detiene no le ha dicho nada a su lector. El primero es un secreto compartido y
-sobrevive a un computador cuántico; el segundo es una firma RSA y no.
+sobrevive a un ordenador cuántico; el segundo es una firma RSA y no.
 
 **OIDC es el caso que justifica por sí solo este detector.** Un firewall que
 delega el inicio de sesión en un proveedor de identidad nombra al proveedor y

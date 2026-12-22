@@ -43,7 +43,7 @@ utilizable en lugar de halagadora:
 
 Una distinción sobrevive al viaje, y la mayoría de los inventarios la pierden:
 CycloneDX registra la **primitiva**, así que RSA firmando llega como firma y RSA
-cifrando como transporte de clave — y esta herramienta trata la primera como no
+cifrando como transporte de clave — y esta herramienta trata el primero como no
 recolectable y el segundo como recolectable, que es todo el modelo de riesgo.
 
 El otro sentido es `--cbom=ARCHIVO`, tanto en `scan` como en `judge`:
