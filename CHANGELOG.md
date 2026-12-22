@@ -6,6 +6,20 @@ the commit messages, and this page is the map.
 
 ## Unreleased
 
+- JavaScript and TypeScript are read: WebCrypto in the browser (`AES-GCM`,
+  `PBKDF2`, `HMAC` with its digest, `RSA-OAEP`, `RSA-PSS`, `ECDSA`, `ECDH`,
+  `X25519`, `Ed25519`, and `digest('SHA-…')`) and `node:crypto` on a server
+  (`createHash`, `createHmac`, `createCipheriv`, `pbkdf2`, `generateKeyPair`,
+  `publicEncrypt`). WebCrypto names its algorithms as strings, so a quoted name
+  is a use; a hash given as a parameter is not counted twice, AES's size is
+  read from a `generateKey`'s `length` and left to declare otherwise, and a
+  minified bundle, a comment or a sentence is nothing. Measured need: Capsule
+  encrypts everything it holds with AES-GCM and PBKDF2 in the browser, and its
+  inventory showed none of it.
+- PBKDF2 joins the catalogue as a key derivation, beside bcrypt and Argon2.
+- Test code now includes `*.test.js`, `*.spec.ts` and `e2e/` folders: a digest
+  there computes an expected value and protects nothing.
+
 - PHPStan runs as its release phar (2.4.0, pinned by SHA-256 and checked on
   every run) inside the PHP image, instead of from its own image. That image
   was three weeks behind Alpine on 2026-12-20, with 26 high or critical

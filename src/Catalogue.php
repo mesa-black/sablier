@@ -88,6 +88,10 @@ final class Catalogue
 
         'bcrypt' => ['label' => 'bcrypt', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => false],
         'argon2' => ['label' => 'Argon2', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => false],
+        // What a browser has for deriving a key from a passphrase: WebCrypto
+        // offers PBKDF2 and nothing slower. Its strength is its iteration
+        // count, which a line may or may not show.
+        'pbkdf2' => ['label' => 'PBKDF2', 'purpose' => self::PURPOSE_INTEGRITY, 'quantum' => false, 'broken' => false],
 
         'ml-kem' => ['label' => 'ML-KEM', 'purpose' => self::PURPOSE_CONFIDENTIALITY, 'quantum' => false, 'broken' => false],
         'ml-dsa' => ['label' => 'ML-DSA', 'purpose' => self::PURPOSE_AUTHENTICITY, 'quantum' => false, 'broken' => false],
