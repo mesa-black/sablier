@@ -78,7 +78,11 @@ final class SourceFile
     {
         return preg_match('#(^|/)(tests?|spec|fixtures?)/#i', $this->relativePath) === 1
             || preg_match('#(Test|TestCase|Spec)\.php$#', $this->relativePath) === 1
-            || str_ends_with($this->relativePath, '_test.go');
+            || str_ends_with($this->relativePath, '_test.go')
+            // JavaScript's conventions: foo.test.js, foo.spec.ts, and an e2e/
+            // folder that re-implements a format to check it from outside.
+            || preg_match('#\.(test|spec)\.[cm]?[jt]sx?$#', $this->relativePath) === 1
+            || preg_match('#(^|/)e2e/#i', $this->relativePath) === 1;
     }
 
     /**

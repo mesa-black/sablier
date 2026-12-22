@@ -47,6 +47,7 @@ use Sablier\Detector\DependencyDetector;
 use Sablier\Detector\EnvDetector;
 use Sablier\Detector\FrameworkConfigDetector;
 use Sablier\Detector\GoDetector;
+use Sablier\Detector\JavaScriptDetector;
 use Sablier\Detector\FrameworkYamlDetector;
 use Sablier\Detector\LaravelDetector;
 use Sablier\Detector\KeyMaterialDetector;
@@ -129,6 +130,7 @@ function sablier_scanner(Declaration $declaration): Scanner
         new DependencyDetector(),
         new TerraformDetector(),
         new GoDetector(),
+        new JavaScriptDetector(),
     ], $declaration->exclude);
 }
 

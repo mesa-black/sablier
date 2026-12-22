@@ -56,6 +56,7 @@ final class CbomReporter implements ReporterInterface
         'sha3' => 'hash',
         'bcrypt' => 'key-derive',
         'argon2' => 'key-derive',
+        'pbkdf2' => 'key-derive',
     ];
 
     /** Only where the primitive settles the question. */

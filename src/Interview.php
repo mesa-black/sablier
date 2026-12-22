@@ -217,7 +217,7 @@ final class Interview
             $has('rsa') => 'declare.subject.asymmetric',
             $has('aes-128', 'aes-256', 'chacha20', 'des', 'rc4') => 'declare.subject.encrypted',
             $has('rsa-sign', 'ecdsa', 'ed25519', 'ml-dsa') => 'declare.subject.signature',
-            $has('bcrypt', 'argon2') => 'declare.subject.passwords',
+            $has('bcrypt', 'argon2', 'pbkdf2') => 'declare.subject.passwords',
             $has('md5', 'sha1', 'sha256', 'sha512') => 'declare.subject.digest',
             default => 'declare.subject.other',
         };

@@ -1334,6 +1334,35 @@ fi
 printf '  ✓ %-24s %-10s %s\n' "go" "blind spot" "crypto/tls and crypto/x509, said"
 rm -rf "$gd"
 
+# --- JavaScript ----------------------------------------------------------------
+# WebCrypto names its algorithms as strings, node:crypto in OpenSSL's spelling.
+# Pinned: AES's size is read from a generateKey's length and left to declare
+# otherwise, PBKDF2 is found as a name and as a call, an HMAC carries its own
+# digest, a hash given as a parameter is not a digest of its own, a digest in an
+# e2e/ folder is noise, and a sentence, a comment or a minified bundle is
+# nothing.
+jd=$(mktemp -d)
+./bin/sablier scan tests/fixtures/javascript --json="$jd/j.json" --out="$jd/j.html" --airgap --quiet >/dev/null 2>&1 || true
+found=$(php -r '
+	$f = json_decode(file_get_contents($argv[1]), true);
+	$v = [];
+	foreach ($f as $x) { $v[] = $x["verdict"]."/".$x["algorithm"]; }
+	sort($v);
+	echo implode(" ", $v);
+' "$jd/j.json")
+want="clear/aes-256 clear/aes-256 clear/hmac-sha1 clear/pbkdf2 clear/pbkdf2 clear/sha256 declare/undetermined noise/sha256 urgent/md5 urgent/sha1 watch/ed25519 watch/rsa"
+if [ "$found" != "$want" ]; then
+	echo "✗ javascript: expected [$want], got [$found]"
+	rm -rf "$jd"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "javascript" "calls" "WebCrypto and node:crypto, by name"
+if ! grep -q "JavaScript" "$jd/j.html"; then
+	echo "✗ javascript: the report no longer says what it cannot see"
+	rm -rf "$jd"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "javascript" "blind spot" "a name read from a variable, said"
+rm -rf "$jd"
+
 # --- telling an identifier from a security control ---------------------------
 # Every line of this fixture was taken from a public repository during the
 # false-positive measurement (docs/false-positives.md): 82 of the first 20
