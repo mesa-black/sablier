@@ -43,7 +43,7 @@ It matters because the output is the sensitive part. An inventory of where the
 cryptography lives in a system is as sensitive as the system, so on a closed
 network the question is not whether a tool promises to send nothing, but
 whether it *can*. There is no telemetry, no update check, no dependency to
-fetch: four lines of autoloader, PHP 8.4, and a repository somebody can read in
+fetch: four lines of autoloader, PHP 8.5, and a repository somebody can read in
 an afternoon before carrying it in. Trivy, which `advisories`
 runs, would call its maker if left alone; Sablier tells it not to, as
 [network.md](network.md#advisories) says.

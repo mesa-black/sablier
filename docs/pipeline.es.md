@@ -27,16 +27,16 @@ sablier scan . --baseline=.sablier/baseline.json --out=informe.html
 ```
   referencia: .sablier/baseline.json (12 hallazgos)
 
-    + 1 hallazgo nuevo
+    + 1 hallazgo(s) nuevo(s)
         36d82f61  ROTO HOY             sha1  src/NewToken.php:3
-    ↑ 1 veredicto empeorado
+    ↑ 1 veredicto(s) agravado(s)
         d45d9d61  VIGILAR → COMPROMETIDO  rsa   deploy/backup.sh:3
-    ● 1 hallazgo rojo ya conocido, sin decisión
+    ● 1 hallazgo(s) rojo(s) ya conocido(s), sin decisión
         d87d2d2b  ROTO HOY             sha1  src/Tokens.php:17
-    − 2 hallazgos desaparecidos: toca refrescar la referencia
+    − 2 hallazgo(s) desaparecido(s): conviene regenerar la referencia
 
-  ✗ hay que revisarlo: 3 decisiones pendientes.
-     Corrija, o decida: sablier accept <huella> --reason="…" --until=AAAA-MM-DD
+  ✗ hay que revisarlo: 3 decisión(es) pendiente(s).
+     Corregir, o decidir: sablier accept <huella> --reason="…" --until=AAAA-MM-DD
 ```
 
 Tres cosas detienen la construcción, y son las tres que requieren un humano: un

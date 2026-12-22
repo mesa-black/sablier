@@ -27,15 +27,15 @@ sablier scan . --baseline=.sablier/baseline.json --out=rapport.html
 ```
   référence : .sablier/baseline.json (12 constats)
 
-    + 1 nouveau constat
+    + 1 constat(s) nouveau(x)
         36d82f61  CASSÉ AUJOURD'HUI    sha1  src/NewToken.php:3
-    ↑ 1 verdict aggravé
+    ↑ 1 verdict(s) aggravé(s)
         d45d9d61  SURVEILLER → COMPROMIS  rsa   deploy/backup.sh:3
-    ● 1 constat rouge déjà connu, sans décision
+    ● 1 constat(s) rouge(s) déjà connu(s), sans décision
         d87d2d2b  CASSÉ AUJOURD'HUI    sha1  src/Tokens.php:17
-    − 2 constats disparus : il est temps de rafraîchir la référence
+    − 2 constat(s) disparu(s) : pensez à régénérer la référence
 
-  ✗ il faut revoir la copie : 3 décisions à prendre.
+  ✗ il faut revoir la copie : 3 décision(s) à prendre.
      Corriger, ou décider : sablier accept <empreinte> --reason="…" --until=AAAA-MM-JJ
 ```
 

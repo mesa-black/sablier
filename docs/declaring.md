@@ -33,7 +33,7 @@ loopback and dies with the command.
 prints the address to hand over, for when a tunnel and a reverse proxy carry a
 server that never leaves the loopback. A bind address is a bad judge of
 exposure, so the operator says it. Terminate TLS at the proxy —
-`docs/declaration-session.md` has the three ways to run the session when the
+`declaration-session.md` has the three ways to run the session when the
 person is not in the room, and what each one costs the measurement.
 
 Each lifetime carries **who declared it and when**: the audit report prints
@@ -44,11 +44,11 @@ neither.
 
 The protocol — what to measure during the session, and what result would
 falsify this tool's whole thesis — is in
-[English](docs/declaration-session.md), [French](docs/declaration-session.fr.md)
-and [Spanish](docs/declaration-session.es.md), because not every auditor reads
+[English](declaration-session.md), [French](declaration-session.fr.md)
+and [Spanish](declaration-session.es.md), because not every auditor reads
 English and a session run from a half-understood page measures the wrong thing.
 Each one links to a one-page crib sheet for the session itself:
-[what to ask, and what to answer when it stalls](docs/session-script.en.md).
+[what to ask, and what to answer when it stalls](session-script.en.md).
 
 
 Without a declaration the tool applies a default lifetime and says so. With one,

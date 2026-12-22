@@ -42,7 +42,7 @@ Importa porque lo sensible es la salida. Un inventario de dónde vive la criptog
 un sistema es tan sensible como el sistema, así que en una red cerrada la pregunta no es
 si una herramienta promete no enviar nada, sino si *puede*. No hay telemetría, ni
 comprobación de actualizaciones, ni dependencia que descargar: cuatro líneas de
-autocargador, PHP 8.4, y un repositorio que alguien puede leer en una tarde antes de
+autocargador, PHP 8.5, y un repositorio que alguien puede leer en una tarde antes de
 llevarlo dentro. Trivy, que lanza
 `advisories`, llamaría a su fabricante si se le dejara; Sablier se lo impide, como
 explica [network.es.md](network.es.md#advisories).

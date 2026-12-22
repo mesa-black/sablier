@@ -34,7 +34,7 @@ est lié à la boucle locale et meurt avec la commande.
 `--public=` affiche l'adresse à transmettre, pour le cas où un tunnel et un proxy
 inverse portent un serveur qui ne quitte jamais la boucle locale. Une adresse
 d'écoute juge mal l'exposition : c'est donc l'opérateur qui le dit. Terminez le TLS
-au niveau du proxy — `docs/declaration-session.fr.md` donne les trois façons de
+au niveau du proxy — `declaration-session.fr.md` donne les trois façons de
 mener la séance quand la personne n'est pas dans la pièce, et ce que chacune coûte
 à la mesure.
 
@@ -46,12 +46,12 @@ verdict n'avait ni l'une ni l'autre.
 
 Le protocole — ce qu'il faut mesurer pendant la séance, et quel résultat
 falsifierait toute la thèse de cet outil — existe en
-[anglais](docs/declaration-session.md), [français](docs/declaration-session.fr.md)
-et [espagnol](docs/declaration-session.es.md), parce que tous les auditeurs ne
+[anglais](declaration-session.md), [français](declaration-session.fr.md)
+et [espagnol](declaration-session.es.md), parce que tous les auditeurs ne
 lisent pas l'anglais et qu'une séance menée depuis une page à moitié comprise
 mesure la mauvaise chose. Chacun renvoie vers un aide-mémoire d'une page pour la
 séance elle-même : [quoi demander, et quoi répondre quand ça
-bloque](docs/session-script.fr.md).
+bloque](session-script.fr.md).
 
 Sans déclaration, l'outil applique une durée par défaut et le dit. Avec une
 déclaration, il devient utile. Voir

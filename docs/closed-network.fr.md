@@ -44,7 +44,7 @@ C'est important parce que c'est la sortie qui est sensible. Un inventaire de là
 la cryptographie d'un système est aussi sensible que le système lui-même : sur un
 réseau fermé, la question n'est donc pas de savoir si un outil promet de ne rien
 envoyer, mais s'il le *peut*. Il n'y a aucune télémétrie, aucune vérification de mise à
-jour, aucune dépendance à aller chercher : quatre lignes d'autochargeur, PHP 8.4, et un
+jour, aucune dépendance à aller chercher : quatre lignes d'autochargeur, PHP 8.5, et un
 dépôt que quelqu'un peut lire en une après-midi avant de l'y porter. Trivy, que lance
 `advisories`, appellerait son éditeur si on le laissait faire ; Sablier le lui
 interdit, comme le dit [network.fr.md](network.fr.md#advisories).

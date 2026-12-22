@@ -33,7 +33,7 @@ local y muere con el comando.
 `--public=` imprime la dirección que hay que entregar, para cuando un túnel y un
 proxy inverso transportan un servidor que nunca sale del bucle local. Una dirección
 de escucha juzga mal la exposición: por eso lo dice el operador. Termine el TLS en el
-proxy — `docs/declaration-session.es.md` da las tres maneras de llevar la sesión
+proxy — `declaration-session.es.md` da las tres maneras de llevar la sesión
 cuando la persona no está en la sala, y lo que cada una le cuesta a la medición.
 
 Cada duración lleva **quién la declaró y cuándo**: el informe de auditoría imprime
@@ -43,12 +43,12 @@ llevan una fecha de verificación, y hasta ahora el único dato que decide cada
 veredicto no tenía ninguna de las dos.
 
 El protocolo —qué medir durante la sesión, y qué resultado falsaría toda la tesis de
-esta herramienta— existe en [inglés](docs/declaration-session.md),
-[francés](docs/declaration-session.fr.md) y
-[español](docs/declaration-session.es.md), porque no todos los auditores leen inglés
+esta herramienta— existe en [inglés](declaration-session.md),
+[francés](declaration-session.fr.md) y
+[español](declaration-session.es.md), porque no todos los auditores leen inglés
 y una sesión llevada desde una página entendida a medias mide la cosa equivocada.
 Cada uno enlaza con una chuleta de una página para la sesión en sí: [qué preguntar, y
-qué responder cuando se atasca](docs/session-script.es.md).
+qué responder cuando se atasca](session-script.es.md).
 
 Sin declaración, la herramienta aplica una duración por defecto y lo dice. Con una,
 se vuelve útil. Véase [`examples/declaration.json`](examples/declaration.json).
