@@ -4,7 +4,9 @@ A tool that demands dated decisions of its users owes them one of its own.
 Each entry says what changed and, where it matters, why — the reasoning is in
 the commit messages, and this page is the map.
 
-## Unreleased
+## v0.22.0 — 2026-12-22
+
+JavaScript, read: the cryptography a browser or a Node service names.
 
 - JavaScript and TypeScript are read: WebCrypto in the browser (`AES-GCM`,
   `PBKDF2`, `HMAC` with its digest, `RSA-OAEP`, `RSA-PSS`, `ECDSA`, `ECDH`,

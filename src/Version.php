@@ -21,7 +21,7 @@ namespace Sablier;
  */
 final class Version
 {
-    public const string NUMBER = '0.21.0';
+    public const string NUMBER = '0.22.0';
 
     public static function label(): string
     {
