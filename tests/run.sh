@@ -1356,6 +1356,11 @@ if [ "$found" != "$want" ]; then
 	rm -rf "$jd"; exit 1
 fi
 printf '  ✓ %-24s %-10s %s\n' "javascript" "calls" "WebCrypto and node:crypto, by name"
+if php -r '$f = json_decode(file_get_contents($argv[1]), true); foreach ($f as $x) { if (str_ends_with($x["file"], "measures.js")) exit(0); } exit(1);' "$jd/j.json"; then
+	echo "✗ javascript: a name in data (measures.js) was taken for a WebCrypto call"
+	rm -rf "$jd"; exit 1
+fi
+printf '  ✓ %-24s %-10s %s\n' "javascript" "data" "a quoted name outside WebCrypto is not a call"
 if ! grep -q "JavaScript" "$jd/j.html"; then
 	echo "✗ javascript: the report no longer says what it cannot see"
 	rm -rf "$jd"; exit 1
