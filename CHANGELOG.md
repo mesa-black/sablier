@@ -4,6 +4,18 @@ A tool that demands dated decisions of its users owes them one of its own.
 Each entry says what changed and, where it matters, why — the reasoning is in
 the commit messages, and this page is the map.
 
+## v0.22.1 — 2026-12-22
+
+JavaScript: a name in data is not a call.
+
+- A WebCrypto name now counts only where WebCrypto reads it: after `name:`,
+  or as an argument of a `crypto.subtle` method on the same line. v0.22.0
+  took every quoted `"X25519"`, `"ECDH"` or `"AES-GCM"` for a use, and the
+  Observatoire's measurement data (`"group": "X25519"`, a list of curves to
+  label a chart) gave 975 findings that way, none of them cryptography.
+  Capsule's six real calls are still found; the fixture `measures.js` pins
+  the data case.
+
 ## v0.22.0 — 2026-12-22
 
 JavaScript, read: the cryptography a browser or a Node service names.
